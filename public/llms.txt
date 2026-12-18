@@ -1,8 +1,8 @@
-# GreenYP
+# GreenPages
 
 > The Green Industry Business Directory. Connect with landscapers, lawn care pros, nurseries, hardscape suppliers, and other green industry businesses. Tagline: Your Garden. Their Expertise.
 
-GreenYP (also known as GreenPages in mobile and marketing contexts) is a directory and marketplace for the green industry. Homeowners and businesses search for vetted green-industry providers by category and location. Subscribers list their business, manage locations, photos, services, and respond to inquiries. The site also hosts classifieds for green-industry goods and services.
+GreenPages is a directory and marketplace for the green industry. Homeowners and businesses search for vetted green-industry providers by category and location. Subscribers list their business, manage locations, photos, services, and respond to inquiries. The site also hosts classifieds for green-industry goods and services.
 
 ## Pages
 
@@ -12,12 +12,12 @@ GreenYP (also known as GreenPages in mobile and marketing contexts) is a directo
 - [Classifieds](/classifieds): Browse classified ads for plants, equipment, and services.
 - [Classified Categories](/classifieds/categories): Descriptions of all classifieds categories.
 - [Post a Classified](/classifieds/create): Create a new classified ad.
-- [Contact](/contact): Get in touch with GreenYP.
+- [Contact](/contact): Get in touch with GreenPages.
 
 ## Subscribers
 
-- [Subscribers Overview](/subscribers): Why list your green business on GreenYP.
-- [About](/subscribers/about): About GreenYP and its mission.
+- [Subscribers Overview](/subscribers): Why list your green business on GreenPages.
+- [About](/subscribers/about): About GreenPages and its mission.
 - [Pricing](/subscribers/pricing): Subscription plans and pricing.
 - [Features](/subscribers/subscription-features): Features included with a subscription.
 - [Sign Up](/subscribers/signup): Create a subscriber account.

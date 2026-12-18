@@ -16,7 +16,7 @@ const PublicHeader = () => {
         <div className="flex flex-col">
             <Link to="/" className="text-2xl font-bold text-greenyp-700 flex items-center">
                 <Leaf className="mr-2 h-8 w-8" />
-                <span>GreenYP</span>
+                <span>GreenPages</span>
             </Link>
             {/*<Link to="/" className="flex items-center">*/}
             {/*  <GreenYPLogo size="lg" />*/}

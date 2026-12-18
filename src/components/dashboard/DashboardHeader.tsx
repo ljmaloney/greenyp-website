@@ -34,7 +34,7 @@ const DashboardHeader = ({ onMenuClick }: DashboardHeaderProps) => {
           </Button>
           <Link to="/dashboard" className="flex items-center">
             <Leaf className="h-8 w-8 text-greenyp-600 mr-2" />
-            <span className="text-xl font-bold text-greenyp-700">GreenYP Dashboard</span>
+            <span className="text-xl font-bold text-greenyp-700">GreenPages Dashboard</span>
           </Link>
         </div>
         

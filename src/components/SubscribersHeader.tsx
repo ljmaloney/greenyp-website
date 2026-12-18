@@ -15,7 +15,7 @@ const SubscribersHeader = () => {
         <div className="flex flex-col">
           <Link to="/subscribers" className="text-2xl font-bold text-greenyp-700 flex items-center">
             <Leaf className="mr-2 h-8 w-8" />
-            <span>GreenYP - Professionals</span>
+            <span>GreenPages - Professionals</span>
           </Link>
           <p className="text-xs text-gray-600 mt-1">
             Join the leading directory for green industry professionals and grow your business.

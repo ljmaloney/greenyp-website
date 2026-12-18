@@ -10,12 +10,12 @@ const Terms = () => {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="bg-white rounded-lg shadow-sm p-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-8">
-              Terms and Conditions for GreenYP.com
+              Terms and Conditions for GreenPages.com
             </h1>
             
             <div className="prose prose-lg max-w-none">
               <p className="text-gray-700 mb-6">
-                Welcome to GreenYP.com ("we," "our," or "us"). These Terms and Conditions ("Terms") govern your use of our website, mobile applications, and related services (collectively, the "Services"). By accessing or using the Services, you agree to be bound by these Terms. If you do not agree, you may not use the Services.
+                Welcome to GreenPages.com ("we," "our," or "us"). These Terms and Conditions ("Terms") govern your use of our website, mobile applications, and related services (collectively, the "Services"). By accessing or using the Services, you agree to be bound by these Terms. If you do not agree, you may not use the Services.
               </p>
 
               <section className="mb-8">
@@ -47,7 +47,7 @@ const Terms = () => {
               <section className="mb-8">
                 <h2 className="text-2xl font-semibold text-gray-800 mb-4">4. Intellectual Property</h2>
                 <ul className="list-disc pl-6 space-y-2 text-gray-700">
-                  <li>All content and materials on the Services, except user-submitted content, are owned by or licensed to GreenYP and are protected by copyright, trademark, and other intellectual property laws.</li>
+                  <li>All content and materials on the Services, except user-submitted content, are owned by or licensed to GreenPages and are protected by copyright, trademark, and other intellectual property laws.</li>
                   <li>You may not copy, modify, distribute, or create derivative works from our content without our written permission.</li>
                 </ul>
               </section>
@@ -70,7 +70,7 @@ const Terms = () => {
               <section className="mb-8">
                 <h2 className="text-2xl font-semibold text-gray-800 mb-4">7. Limitation of Liability</h2>
                 <ul className="list-disc pl-6 space-y-2 text-gray-700">
-                  <li>To the fullest extent permitted by law, GreenYP shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of the Services.</li>
+                  <li>To the fullest extent permitted by law, GreenPages shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of the Services.</li>
                   <li>We make no warranties, express or implied, regarding the Services, including without limitation the accuracy or availability of the Services.</li>
                 </ul>
               </section>
@@ -103,7 +103,7 @@ const Terms = () => {
                   If you have questions about these Terms, please contact:
                 </p>
                 <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="font-semibold text-gray-800">GreenYP Support</p>
+                  <p className="font-semibold text-gray-800">GreenPages Support</p>
                   <p className="text-gray-700">Email: support@greenyp.com</p>
                 </div>
               </section>

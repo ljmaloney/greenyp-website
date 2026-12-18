@@ -10,12 +10,12 @@ const Privacy = () => {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="bg-white rounded-lg shadow-sm p-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-8">
-              Privacy Policy for GreenYP.com
+              Privacy Policy for GreenPages.com
             </h1>
             
             <div className="prose prose-lg max-w-none">
               <p className="text-gray-700 mb-6">
-                This Privacy Policy explains how GreenYP.com ("we," "our," or "us") collects, uses, and protects your personal information when you use our website, mobile applications, and related services (collectively, the "Services"). By using our Services, you agree to the terms described in this Privacy Policy.
+                This Privacy Policy explains how GreenPages.com ("we," "our," or "us") collects, uses, and protects your personal information when you use our website, mobile applications, and related services (collectively, the "Services"). By using our Services, you agree to the terms described in this Privacy Policy.
               </p>
 
               <section className="mb-8">
@@ -117,7 +117,7 @@ const Privacy = () => {
                   If you have any questions about this Privacy Policy or our data practices, please contact:
                 </p>
                 <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="font-semibold text-gray-800">GreenYP Privacy Team</p>
+                  <p className="font-semibold text-gray-800">GreenPages Privacy Team</p>
                   <p className="text-gray-700">Email: privacy@greenyp.com</p>
                 </div>
               </section>

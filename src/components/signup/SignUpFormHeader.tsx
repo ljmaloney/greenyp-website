@@ -11,7 +11,7 @@ const SignUpFormHeader = ({ selectedSubscription }: SignUpFormHeaderProps) => {
   return (
     <div className="text-center mb-8">
       <h1 className="text-3xl font-bold text-gray-900 mb-4">
-        Create Your GreenYP Account
+        Create Your GreenPages Account
       </h1>
       <p className="text-lg text-gray-600">
         Join thousands of green industry professionals growing their business

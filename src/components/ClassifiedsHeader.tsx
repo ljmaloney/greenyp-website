@@ -44,7 +44,7 @@ const ClassifiedsHeader = () => {
         <div className="flex flex-col">
           <a href="/classifieds" className="text-2xl font-bold text-greenyp-700 flex items-center">
             <Leaf className="mr-2 h-8 w-8" />
-            <span>GreenYP - Classifieds</span>
+            <span>GreenPages - Classifieds</span>
           </a>
           <p className="text-xs text-gray-600 mt-1">
             Buy and sell lawn, garden, and agricultural equipment and services.

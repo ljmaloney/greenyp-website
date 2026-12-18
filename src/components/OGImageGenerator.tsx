@@ -16,7 +16,7 @@ const OGImageGenerator = () => {
   const [generatedImage, setGeneratedImage] = useState<GeneratedImage | null>(null);
   const [customPrompt, setCustomPrompt] = useState('');
 
-  const defaultPrompt = "Professional business directory banner for GreenYP green industry services, featuring landscaping tools, lawn mowers, plants, gardening equipment, clean modern design with vibrant green color scheme, GreenYP logo text, high quality, business professional, social media banner, 1200x630 aspect ratio";
+  const defaultPrompt = "Professional business directory banner for GreenPages green industry services, featuring landscaping tools, lawn mowers, plants, gardening equipment, clean modern design with vibrant green color scheme, GreenPages logo text, high quality, business professional, social media banner, 1200x630 aspect ratio";
 
   const handleGenerateImage = async () => {
     if (!apiKey.trim()) {
@@ -75,7 +75,7 @@ const OGImageGenerator = () => {
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
       <div className="text-center space-y-2">
-        <h1 className="text-3xl font-bold text-greenyp-700">GreenYP OG Image Generator</h1>
+        <h1 className="text-3xl font-bold text-greenyp-700">GreenPages OG Image Generator</h1>
         <p className="text-gray-600">Generate a professional Open Graph image for social media sharing</p>
       </div>
 
@@ -133,7 +133,7 @@ const OGImageGenerator = () => {
                 visibleDragbar={false}
               />
               <p className="text-sm text-gray-500 mt-1">
-                Leave empty to use the default GreenYP-optimized prompt
+                Leave empty to use the default GreenPages-optimized prompt
               </p>
             </div>
 

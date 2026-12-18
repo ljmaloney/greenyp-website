@@ -29,7 +29,7 @@ const CategoryPage = () => {
     
     // Update document title for SEO
     if (category) {
-      document.title = `${category.lineOfBusinessName} - GreenYP`;
+      document.title = `${category.lineOfBusinessName} - GreenPages`;
       
       // Create meta description
       const metaDescription = document.querySelector('meta[name="description"]');

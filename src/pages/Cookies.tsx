@@ -10,12 +10,12 @@ const Cookies = () => {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="bg-white rounded-lg shadow-sm p-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-8">
-              Cookies Policy for GreenYP.com
+              Cookies Policy for GreenPages.com
             </h1>
             
             <div className="prose prose-lg max-w-none">
               <p className="text-gray-700 mb-6">
-                This Cookies Policy explains how GreenYP.com ("we," "our," or "us") uses cookies and similar tracking technologies on our website and related services ("Services"). It should be read together with our Privacy Policy for a full understanding of how we collect and use information.
+                This Cookies Policy explains how GreenPages.com ("we," "our," or "us") uses cookies and similar tracking technologies on our website and related services ("Services"). It should be read together with our Privacy Policy for a full understanding of how we collect and use information.
               </p>
               
               <p className="text-gray-700 mb-8">
@@ -125,7 +125,7 @@ const Cookies = () => {
                   If you have any questions about our use of cookies, please contact:
                 </p>
                 <div className="bg-gray-50 p-4 rounded-lg">
-                  <p className="font-semibold text-gray-800">GreenYP Privacy Team</p>
+                  <p className="font-semibold text-gray-800">GreenPages Privacy Team</p>
                   <p className="text-gray-700">Email: privacy@greenyp.com</p>
                 </div>
               </section>

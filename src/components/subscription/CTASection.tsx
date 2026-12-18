@@ -10,7 +10,7 @@ const SubscribeCTASection = () => {
           Ready to Grow Your Green Business?
         </h2>
         <p className="text-lg text-gray-700 mb-8 max-w-2xl mx-auto">
-          Join thousands of green industry professionals who are growing their businesses with GreenYP.
+          Join thousands of green industry professionals who are growing their businesses with GreenPages.
         </p>
         <SubscriptionForm />
       </div>

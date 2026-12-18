@@ -8,7 +8,7 @@ const ContactPageHeader = () => {
         Contact Us
       </h1>
       <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-        Have questions about GreenYP? We're here to help you grow your green business.
+        Have questions about GreenPages? We're here to help you grow your green business.
       </p>
     </div>
   );

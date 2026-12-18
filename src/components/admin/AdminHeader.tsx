@@ -34,7 +34,7 @@ const AdminHeader = ({ onMenuClick }: AdminHeaderProps) => {
           </Button>
           <Link to="/admin" className="flex items-center">
             <Leaf className="h-8 w-8 text-blue-600 mr-2" />
-            <span className="text-xl font-bold text-blue-700">GreenYP Admin</span>
+            <span className="text-xl font-bold text-blue-700">GreenPages Admin</span>
           </Link>
         </div>
         
