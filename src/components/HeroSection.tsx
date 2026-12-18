@@ -11,7 +11,7 @@ const HeroSection = () => {
             The Green Industry Business Directory
           </h1>
           <p className="text-xl text-gray-700 mb-8 max-w-lg">
-            Connect with customers looking for landscaping, lawn care, hardscaping, nurseries, and other green industry services through GreenYP's comprehensive directory.
+            Connect with customers looking for landscaping, lawn care, hardscaping, nurseries, and other green industry services through GreenPages's comprehensive directory.
           </p>
           
           <SubscriptionForm />

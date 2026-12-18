@@ -42,11 +42,11 @@ const SubscriberCategoryPage = () => {
   useEffect(() => {
     // Update document title for SEO
     if (category) {
-      document.title = `${category.lineOfBusinessName} - GreenYP Subscribers`;
+      document.title = `${category.lineOfBusinessName} - GreenPages Subscribers`;
       
       // Create meta description
       const metaDescription = document.querySelector('meta[name="description"]');
-      const metaDesc = `Learn about ${category.lineOfBusinessName.toLowerCase()} services and join GreenYP as a subscriber to list your business.`;
+      const metaDesc = `Learn about ${category.lineOfBusinessName.toLowerCase()} services and join GreenPages as a subscriber to list your business.`;
       
       if (metaDescription) {
         metaDescription.setAttribute('content', metaDesc);

@@ -6,12 +6,12 @@ export const useHeaderText = (companyName?: string) => {
   const pathname = location.pathname;
   
   if (pathname.startsWith('/dashboard')) {
-    return companyName ? `GreenYP - ${companyName} Dashboard` : 'GreenYP - Dashboard';
+    return companyName ? `GreenPages - ${companyName} Dashboard` : 'GreenPages - Dashboard';
   }
   
   if (pathname.startsWith('/admin')) {
-    return 'GreenYP - Admin Dashboard';
+    return 'GreenPages - Admin Dashboard';
   }
   
-  return 'GreenYP';
+  return 'GreenPages';
 };

@@ -12,7 +12,7 @@ const ConfirmationHeader = ({ businessName }: ConfirmationHeaderProps) => {
         <CheckCircle className="h-16 w-16 text-green-600" />
       </div>
       <h1 className="text-4xl font-bold text-gray-900 mb-4">
-        Welcome to GreenYP{businessName ? `, ${businessName}` : ''}!
+        Welcome to GreenPages{businessName ? `, ${businessName}` : ''}!
       </h1>
       <p className="text-xl text-gray-600">
         Your account has been successfully created

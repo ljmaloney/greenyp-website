@@ -123,7 +123,7 @@ const GreenYPLogo: React.FC<GreenYPLogoProps> = ({
         style={{ fontSize: config.text }}
       >
         <span className="text-green-700">Green</span>
-        <span className="text-green-500">YP</span>
+        <span className="text-green-500">Pages</span>
       </span>
     </div>
   );

@@ -7,7 +7,7 @@ const testimonials = [
     name: "Jessica Smith",
     company: "Sunshine Nursery",
     initials: "JS",
-    content: "\"Since listing our nursery on GreenYP, we've seen a 40% increase in new customers. The platform is easy to use and the customer support is excellent.\""
+    content: "\"Since listing our nursery on GreenPages, we've seen a 40% increase in new customers. The platform is easy to use and the customer support is excellent.\""
   },
   {
     name: "Michael Thompson",
@@ -19,7 +19,7 @@ const testimonials = [
     name: "Amanda Rodriguez",
     company: "Blooming Gardens",
     initials: "AR",
-    content: "\"As a small plant nursery, GreenYP has helped us compete with larger stores. The customer targeting is precise and we're reaching people who are specifically looking for our specialty plants.\""
+    content: "\"As a small plant nursery, GreenPages has helped us compete with larger stores. The customer targeting is precise and we're reaching people who are specifically looking for our specialty plants.\""
   }
 ];
 

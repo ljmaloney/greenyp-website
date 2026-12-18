@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 const MetaTags = () => {
   useEffect(() => {
     // Environment-specific meta tag values
-    const ogTitle = import.meta.env.VITE_OG_TITLE || 'GreenYP - The Green Industry Business Directory';
+    const ogTitle = import.meta.env.VITE_OG_TITLE || 'GreenPages - The Green Industry Business Directory';
     const ogDescription = import.meta.env.VITE_OG_DESCRIPTION || 'Find and list green industry businesses. Landscaping, lawn care, nurseries, and more.';
     const ogImage = import.meta.env.VITE_OG_IMAGE || 'https://lovable.dev/opengraph-image-p98pqg.png';
     const twitterSite = import.meta.env.VITE_TWITTER_SITE || '@GreenYP';
