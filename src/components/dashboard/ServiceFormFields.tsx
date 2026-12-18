@@ -144,6 +144,7 @@ const ServiceFormFields = ({ formData, onFieldChange, locations }: ServiceFormFi
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Service Terms
         </label>
+        <div className="focus-within:ring-2 focus-within:ring-greenyp-600 focus-within:border-greenyp-600 rounded-md">
         <MDEditor
           value={formData.serviceTerms}
           onChange={(val) => onFieldChange('serviceTerms', val || '')}
@@ -154,6 +155,7 @@ const ServiceFormFields = ({ formData, onFieldChange, locations }: ServiceFormFi
           hideToolbar={false}
           visibleDragbar={false}
         />
+        </div>
       </div>
     </div>
   );

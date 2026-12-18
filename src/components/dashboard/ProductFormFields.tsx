@@ -87,6 +87,7 @@ const ProductFormFields = ({ formData, onFieldChange, locations }: ProductFormFi
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Description *
         </label>
+        <div className="focus-within:ring-2 focus-within:ring-greenyp-600 focus-within:border-greenyp-600 rounded-md">
         <MDEditor
           value={formData.description}
           onChange={(val) => onFieldChange('description', val || '')}
@@ -97,6 +98,7 @@ const ProductFormFields = ({ formData, onFieldChange, locations }: ProductFormFi
           hideToolbar={false}
           visibleDragbar={false}
         />
+        </div>
       </div>
 
       <div>
