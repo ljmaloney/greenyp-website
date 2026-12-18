@@ -103,7 +103,7 @@ const AddServiceDialog = ({ isOpen, onClose, onServiceCreated, preSelectedLocati
   if (locationsLoading) {
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-[548px] max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Add New Service</DialogTitle>
           </DialogHeader>
@@ -118,7 +118,7 @@ const AddServiceDialog = ({ isOpen, onClose, onServiceCreated, preSelectedLocati
   if (formattedLocations.length === 0) {
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-[548px] max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Add New Service</DialogTitle>
           </DialogHeader>
@@ -133,7 +133,7 @@ const AddServiceDialog = ({ isOpen, onClose, onServiceCreated, preSelectedLocati
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-[548px] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Add New Service</DialogTitle>
         </DialogHeader>

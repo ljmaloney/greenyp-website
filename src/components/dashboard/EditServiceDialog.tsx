@@ -79,7 +79,7 @@ const EditServiceDialog = ({ isOpen, onClose, service, onServiceUpdated }: EditS
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-[548px] max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit Service</DialogTitle>
         </DialogHeader>
