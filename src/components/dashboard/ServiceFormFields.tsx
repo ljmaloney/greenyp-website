@@ -61,13 +61,60 @@ const ServiceFormFields = ({ formData, onFieldChange, locations }: ServiceFormFi
           value={formData.description}
           onChange={(val) => onFieldChange('description', val || '')}
           data-color-mode="light"
-          height={120}
+          height={200}
           preview="edit"
           hideToolbar={false}
           visibleDragbar={false}
         />
       </div>
-      
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-1">
+          Price Units Type *
+        </label>
+        <Select value={formData.priceUnitsType} onValueChange={(value) => onFieldChange('priceUnitsType', value)}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select price unit type" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="LOT_SIZE">
+              <div className="text-left">
+                <div className="font-medium text-left">Lot size</div>
+                <div className="text-sm text-gray-500">Priced based on size of lot</div>
+              </div>
+            </SelectItem>
+            <SelectItem value="PER_HOUR">
+              <div className="text-left">
+                <div className="font-medium text-left">Per hour</div>
+                <div className="text-sm text-gray-500">Price based on time in hour increments</div>
+              </div>
+            </SelectItem>
+            <SelectItem value="PER_MILE">
+              <div className="text-left">
+                <div className="font-medium text-left">Per mile</div>
+                <div className="text-sm text-gray-500">Price based on number of loaded miles</div>
+              </div>
+            </SelectItem>
+            <SelectItem value="PER_MILE_RANGE">
+              <div className="text-left">
+                <div className="font-medium text-left">Per mile (range)</div>
+                <div className="text-sm text-gray-500">Price based on a range of miles</div>
+              </div>
+            </SelectItem>
+            <SelectItem value="PER_VISIT">
+              <div className="text-left">
+                <div className="font-medium text-left">Per visit</div>
+                <div className="text-sm text-gray-500">Price per visit</div>
+              </div>
+            </SelectItem>
+            <SelectItem value="FIXED_ESTIMATE">
+              <div className="text-left">
+                <div className="font-medium text-left">Estimate</div>
+                <div className="text-sm text-gray-500">Priced determined per contract after estimate</div>
+              </div>
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -92,54 +139,6 @@ const ServiceFormFields = ({ formData, onFieldChange, locations }: ServiceFormFi
           />
         </div>
       </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Price Units Type *
-          </label>
-          <Select value={formData.priceUnitsType} onValueChange={(value) => onFieldChange('priceUnitsType', value)}>
-            <SelectTrigger>
-              <SelectValue placeholder="Select price unit type" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="LOT_SIZE">
-                <div>
-                  <div className="font-medium">Lot size</div>
-                  <div className="text-sm text-gray-500">Priced based on size of lot</div>
-                </div>
-              </SelectItem>
-              <SelectItem value="PER_HOUR">
-                <div>
-                  <div className="font-medium">Per hour</div>
-                  <div className="text-sm text-gray-500">Price based on time in hour increments</div>
-                </div>
-              </SelectItem>
-              <SelectItem value="PER_MILE">
-                <div>
-                  <div className="font-medium">Per mile</div>
-                  <div className="text-sm text-gray-500">Price based on number of loaded miles</div>
-                </div>
-              </SelectItem>
-              <SelectItem value="PER_MILE_RANGE">
-                <div>
-                  <div className="font-medium">Per mile (range)</div>
-                  <div className="text-sm text-gray-500">Price based on a range of miles</div>
-                </div>
-              </SelectItem>
-              <SelectItem value="PER_VISIT">
-                <div>
-                  <div className="font-medium">Per visit</div>
-                  <div className="text-sm text-gray-500">Price per visit</div>
-                </div>
-              </SelectItem>
-              <SelectItem value="FIXED_ESTIMATE">
-                <div>
-                  <div className="font-medium">Estimate</div>
-                  <div className="text-sm text-gray-500">Priced determined per contract after estimate</div>
-                </div>
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -149,7 +148,8 @@ const ServiceFormFields = ({ formData, onFieldChange, locations }: ServiceFormFi
           value={formData.serviceTerms}
           onChange={(val) => onFieldChange('serviceTerms', val || '')}
           data-color-mode="light"
-          height={100}
+          className="w-full border border-gray-300 rounded-md"
+          height={200}
           preview="edit"
           hideToolbar={false}
           visibleDragbar={false}

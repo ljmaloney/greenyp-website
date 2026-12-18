@@ -91,6 +91,7 @@ const ProductFormFields = ({ formData, onFieldChange, locations }: ProductFormFi
           value={formData.description}
           onChange={(val) => onFieldChange('description', val || '')}
           data-color-mode="light"
+          className="w-full border border-gray-300 rounded-md"
           height={120}
           preview="edit"
           hideToolbar={false}
