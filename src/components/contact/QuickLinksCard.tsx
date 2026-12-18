@@ -16,8 +16,8 @@ const QuickLinksCard = () => {
           <div>
           <p className="text-gray-600 text-lg text-left">
             <span className="font-semibold text-gray-900 mb-2">For New Businesses : </span>
-            Ready to get started? <a href="/signup" className="text-greenyp-600 hover:underline">Sign up here</a> or
-            browse our <a href="/subscribe" className="text-greenyp-600 hover:underline">pricing plans</a>.
+            Ready to get started? <a href="/subscribers/signup" className="text-greenyp-600 hover:underline">Sign up here</a> or
+            browse our <a href="/subscribers/pricing" className="text-greenyp-600 hover:underline">pricing plans</a>.
           </p>
         </div>
         <div>
