@@ -2,6 +2,8 @@ name: Pull request checks
 
 on:
   pull_request:
+  # Lets the deploy workflow run the same checks before it uploads an image
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -9,7 +11,7 @@ permissions:
 
 concurrency:
   group: pr-checks-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   static:

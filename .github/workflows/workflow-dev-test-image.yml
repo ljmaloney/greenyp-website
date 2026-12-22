@@ -8,16 +8,56 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+# Deploy one commit at a time, so an older build can never replace a newer `latest`
+concurrency:
+  group: deploy-dev-test-image
+  cancel-in-progress: false
 
 jobs:
-  build-and-push:
+  version:
+    name: Check version
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make sure this version has not been released from another commit
+        id: version
+        run: |
+          VERSION=$(grep '^version=' version.properties | cut -d= -f2 | tr -d '[:space:]')
+          if [ -z "$VERSION" ]; then
+            echo "::error file=version.properties::No version found"
+            exit 1
+          fi
+          # The ^{} entry, listed last, is the commit an annotated tag points to
+          TAGS=$(git ls-remote --tags origin "refs/tags/v$VERSION" "refs/tags/v$VERSION^{}")
+          TAGGED=$(echo "$TAGS" | tail -1 | cut -f1)
+          if [ -n "$TAGGED" ] && [ "$TAGGED" != "$GITHUB_SHA" ]; then
+            echo "::error file=version.properties::v$VERSION was already released from $TAGGED. Increase the version in version.properties."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  checks:
+    name: Checks
+    uses: ./.github/workflows/pull-request-checks.yml
+
+  build-and-push:
+    name: Build, upload and tag
+    needs: [version, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to push the release tag
     env:
       IMAGE_NAME: greenyp/images/greenyp-frontend
       ECR_REPO: ${{ secrets.ECR_REPO_URI }}
       AWS_REGION: ${{ secrets.AWS_REGION }}
       GH_PAT: ${{ secrets.GH_PAT }}
+      VERSION: ${{ needs.version.outputs.version }}
 
     steps:
       - name: Checkout repository
@@ -57,10 +97,6 @@ jobs:
 #          git commit -m "CI: Bump version to $NEW_VERSION" || echo "No changes to commit"
 #          git push origin HEAD:${GITHUB_REF#refs/heads/}
 
-      - name: Set version env var
-        id: version
-        run: echo "VERSION=$(grep 'version=' version.properties | cut -d= -f2)" >> $GITHUB_ENV
-
       - name: Login to Amazon ECR
         id: ecr-login
         uses: aws-actions/amazon-ecr-login@v1
@@ -78,3 +114,15 @@ jobs:
         run: |
           docker push $ECR_REPO/$IMAGE_NAME:${{ env.VERSION }}
           docker push 557690587797.dkr.ecr.us-east-1.amazonaws.com/greenyp/images/greenyp-frontend:latest
+
+      # Runs only if every upload above succeeded
+      - name: Tag the uploaded commit
+        run: |
+          if [ -n "$(git ls-remote --tags origin "refs/tags/v$VERSION")" ]; then
+            echo "v$VERSION already points to this commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$VERSION" -m "Uploaded greenyp-frontend $VERSION to ECR" "$GITHUB_SHA"
+          git push origin "refs/tags/v$VERSION"
