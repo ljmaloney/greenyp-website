@@ -1,11 +1,11 @@
-
+import type { ApiClient } from '@/utils/apiClient';
 import { Classified, ClassifiedFilters } from '@/types/classifieds';
-import { ApiResponse } from '@/types/api';
+import { ApiResponse, ClassifiedSearchResponse } from '@/types/api';
 import { convertToClassified } from '@/utils/classifiedsConverter';
 
 // No mock data - return empty array when API fails or returns no results
 
-export const fetchClassifieds = async (filters: ClassifiedFilters, apiClient: any, categoryName?: string): Promise<Classified[]> => {
+export const fetchClassifieds = async (filters: ClassifiedFilters, apiClient: ApiClient, categoryName?: string): Promise<Classified[]> => {
   console.log('Fetching classifieds with filters:', filters, 'categoryName:', categoryName);
   
   // If we have a categoryName (from category page) and no search filters, use mostRecent
@@ -48,7 +48,7 @@ export const fetchClassifieds = async (filters: ClassifiedFilters, apiClient: an
       searchParams.set('limit', '15');
 
       console.log('🔥 Using search API with params:', searchParams.toString());
-      const response: any = await apiClient.get(`/classified/search?${searchParams.toString()}`);
+      const response = await apiClient.get<ClassifiedSearchResponse>(`/classified/search?${searchParams.toString()}`);
       
       console.log('Search API Response:', response);
       

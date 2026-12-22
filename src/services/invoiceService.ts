@@ -1,4 +1,4 @@
-
+import type { ApiClient } from '@/utils/apiClient';
 import { API_CONFIG, getApiUrl } from '@/config/api';
 import { APIResponse } from '@/types/responseBody';
 
@@ -39,7 +39,7 @@ export interface InvoiceSearchParams {
 }
 
 // Create a function that accepts an API client for dependency injection
-export const createInvoiceService = (authenticatedApiClient: any) => ({
+export const createInvoiceService = (authenticatedApiClient: ApiClient) => ({
   async fetchInvoiceHistory({ producerId, startDate, endDate }: InvoiceSearchParams): Promise<Invoice[]> {
     console.log('💰 Fetching invoice history for producer:', producerId);
     

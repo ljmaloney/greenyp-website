@@ -28,8 +28,8 @@ export const usePaymentMethod = (producerId: string) => {
         }
         
         return paymentMethod;
-      } catch (error: any) {
-        if (error.status === 404) {
+      } catch (error) {
+        if ((error as { status?: number }).status === 404) {
           console.log('ℹ️ No payment method found for producer');
           return null;
         }

@@ -115,8 +115,8 @@ const AddAuthorizedUserDialog = ({ isOpen, onClose, onUserAdded }: AddAuthorized
         
         <form onSubmit={handleSubmit} className="space-y-4">
           <UserFormFields 
-            formData={formData as any}
-            onFieldChange={handleFieldChange as any}
+            formData={formData}
+            onFieldChange={handleFieldChange}
           />
           
           <PasswordFields

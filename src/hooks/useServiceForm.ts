@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export interface ServiceFormData {
   shortDescription: string;
@@ -25,11 +25,13 @@ export const useServiceForm = (preSelectedLocationId?: string) => {
   const [formData, setFormData] = useState<ServiceFormData>(initialFormData);
 
   // Update form data when preSelectedLocationId changes
-  useEffect(() => {
+  const [appliedLocationId, setAppliedLocationId] = useState<string | undefined>(undefined);
+  if (preSelectedLocationId !== appliedLocationId) {
+    setAppliedLocationId(preSelectedLocationId);
     if (preSelectedLocationId) {
       setFormData(prev => ({ ...prev, producerLocationId: preSelectedLocationId }));
     }
-  }, [preSelectedLocationId]);
+  }
 
   const handleChange = (field: string, value: string | number) => {
     setFormData(prev => ({ ...prev, [field]: value }));

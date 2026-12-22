@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import EditProductDialog from './EditProductDialog';
 import AddProductDialog from './AddProductDialog';
 import DeleteServiceDialog from './DeleteServiceDialog';
@@ -28,15 +28,13 @@ const DashboardProductsList = () => {
   } = useProductsWithLocationCache();
 
   // Auto-open all location groups when locations are loaded
-  useEffect(() => {
+  const [openedLocationCount, setOpenedLocationCount] = useState(0);
+  if (locations.length !== openedLocationCount) {
+    setOpenedLocationCount(locations.length);
     if (locations.length > 0) {
-      const allOpen = locations.reduce((acc, location) => {
-        acc[location.id] = true;
-        return acc;
-      }, {} as Record<string, boolean>);
-      setOpenGroups(allOpen);
+      setOpenGroups(Object.fromEntries(locations.map(location => [location.id, true])));
     }
-  }, [locations.length]); // Only depend on the length, not the entire array
+  }
 
   const handleEdit = (product: ProductResponse) => {
     setEditingProduct(product);

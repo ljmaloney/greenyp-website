@@ -1,4 +1,4 @@
-
+import type { APIErrorMessage } from './responseBody';
 export interface AdPackageFeatures {
   features: string[];
   maxImages: number;
@@ -18,5 +18,5 @@ export interface AdPackage {
 
 export interface AdPackagesResponse {
   response: AdPackage[];
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
 }

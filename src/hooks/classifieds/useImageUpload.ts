@@ -9,7 +9,7 @@ interface FileWithCustomName {
   customName: string;
 }
 
-export const useImageUpload = (classifiedData: any, packageData: any, maxImages: number) => {
+export const useImageUpload = (classifiedData: unknown, packageData: unknown, maxImages: number) => {
   const { classifiedId } = useParams();
   const navigate = useNavigate();
   const apiFileClient = useApiFileClient();

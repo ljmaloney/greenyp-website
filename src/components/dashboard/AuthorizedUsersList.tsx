@@ -211,7 +211,7 @@ const AuthorizedUsersList = () => {
         <EditAuthorizedUserDialog
           isOpen={isEditDialogOpen}
           onClose={handleCloseEditDialog}
-          user={selectedUser as any}
+          user={selectedUser}
           onUserUpdated={handleUserUpdated}
         />
       )}

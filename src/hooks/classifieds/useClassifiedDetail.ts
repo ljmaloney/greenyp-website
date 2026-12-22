@@ -1,4 +1,4 @@
-
+import type { APIErrorMessage } from '@/types/responseBody';
 import { useQuery } from '@tanstack/react-query';
 import { useApiClient } from '@/hooks/useApiClient';
 import { Classified } from '@/types/classifieds';
@@ -26,7 +26,7 @@ interface ClassifiedDetailApiResponse {
     longitude?: number;
     latitude?: number;
   };
-  errorMessageApi?: string | null;
+  errorMessageApi?: APIErrorMessage | null;
 }
 
 // Safari-safe browser detection
@@ -148,7 +148,7 @@ export const useClassifiedDetail = (id: string) => {
             return createMockClassified(id);
           }
           
-          throw new Error(response.errorMessageApi);
+          throw new Error(response.errorMessageApi.displayMessage);
         }
 
         if (!response.response) {

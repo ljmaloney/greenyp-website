@@ -4,9 +4,18 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from "@/components/ui/sonner";
 import { SignUpFormSchema } from '@/utils/signUpValidation';
 import { createSignUpPayload, submitSignUpData } from '@/services/signUpService';
-import { APIResponse } from '@/types/responseBody';
+import { APIErrorMessage, APIResponse } from '@/types/responseBody';
+import type { APICategory } from '@/types/category';
+import type { SubscriptionWithFormatting } from '@/types/subscription';
 import { getApiUrl } from '@/config/api';
 import { useEmailDuplicateCheck } from './useEmailDuplicateCheck';
+
+// The API reports errors either at the top level or nested under errorMessageApi
+type ApiErrorBody = Partial<APIErrorMessage> & {
+  errorMessageApi?: APIErrorMessage | null;
+  message?: string;
+  error?: string;
+};
 
 export const useSignUpSubmission = () => {
   const [loading, setLoading] = useState(false);
@@ -16,7 +25,7 @@ export const useSignUpSubmission = () => {
   const navigate = useNavigate();
   const { checkEmailExists } = useEmailDuplicateCheck();
 
-  const formatErrorMessage = (errorData: any): string => {
+  const formatErrorMessage = (errorData: ApiErrorBody): string => {
     console.log('🔍 Formatting error message from data:', errorData);
     
     if (errorData.errorCode === 'DUPLICATE_USER' || 
@@ -92,8 +101,8 @@ export const useSignUpSubmission = () => {
 
   const handleSubmit = async (
     data: SignUpFormSchema, 
-    selectedSubscription: any, 
-    categories: any[]
+    selectedSubscription: SubscriptionWithFormatting | undefined, 
+    categories: APICategory[]
   ) => {
     console.log('🚀 Starting signup submission with enhanced error handling');
     console.log('📝 Form data:', { email: data.emailAddress, businessName: data.businessName });
@@ -129,7 +138,7 @@ export const useSignUpSubmission = () => {
       // Handle success responses (200 or 201)
       if (status === 200 || status === 201) {
         try {
-          const responseData: APIResponse<any> = await response.json();
+          const responseData: APIResponse<{ producer?: { producerId?: string; subscriptions?: unknown[] } }> = await response.json();
           console.log('✅ Success response received:', responseData);
           
           if (responseData.errorMessageApi) {

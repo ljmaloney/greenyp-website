@@ -1,5 +1,5 @@
-
-import { apiClient } from '@/utils/apiClient';
+import type { APIErrorMessage } from '@/types/responseBody';
+import { apiClient, type ApiClient } from '@/utils/apiClient';
 
 export interface LocationHour {
   locationHoursId?: string;
@@ -32,11 +32,11 @@ export interface Location {
 
 export interface LocationsResponse {
   response: Location[];
-  errorMessageApi: string | null;
+  errorMessageApi: APIErrorMessage | null;
 }
 
 // Create a function that accepts an API client for dependency injection
-export const createLocationService = (authenticatedApiClient: any) => ({
+export const createLocationService = (authenticatedApiClient: ApiClient) => ({
   async fetchLocations(producerId: string): Promise<Location[]> {
     console.log('🌍 Fetching locations for producer:', producerId);
     
@@ -48,7 +48,7 @@ export const createLocationService = (authenticatedApiClient: any) => ({
       console.log('🌍 Locations response:', data);
       
       if (data.errorMessageApi) {
-        throw new Error(data.errorMessageApi);
+        throw new Error(data.errorMessageApi.displayMessage);
       }
       
       return data.response || [];
@@ -58,7 +58,7 @@ export const createLocationService = (authenticatedApiClient: any) => ({
     }
   },
 
-  async updateLocation(locationData: any): Promise<any> {
+  async updateLocation(locationData: unknown): Promise<unknown> {
     console.log('🏢 Updating location:', locationData);
     
     const endpoint = '/producer/location';
@@ -91,7 +91,7 @@ export const fetchLocations = async (producerId: string): Promise<Location[]> =>
     console.log('🌍 Locations response:', data);
     
     if (data.errorMessageApi) {
-      throw new Error(data.errorMessageApi);
+      throw new Error(data.errorMessageApi.displayMessage);
     }
     
     return data.response || [];

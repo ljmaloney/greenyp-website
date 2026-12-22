@@ -17,7 +17,7 @@ export interface ProductResponse {
   discontinued: boolean;
   discontinueDate?: string;
   lastOrderDate?: string;
-  attributes: Record<string, any>;
+  attributes: Record<string, unknown>;
 }
 
 export interface ProductsResponse {

@@ -8,7 +8,7 @@ import type { ProducerProfile } from '@/types/profile';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 // Helper function to extract display info from image
-const getImageDisplayInfo = (image: any) => {
+const getImageDisplayInfo = (image: { imageName?: string | null; url?: string; description?: string | null }) => {
   // Extract filename from URL if imageName is null
   const fileName = image.imageName || 
     (image.url ? image.url.split('/').pop()?.split('?')[0] || 'Image' : 'Image');

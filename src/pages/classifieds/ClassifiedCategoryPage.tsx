@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useClassifiedCategories } from '@/hooks/classifieds/useClassifiedCategories';
 import ClassifiedsHeader from '@/components/ClassifiedsHeader';
@@ -13,20 +13,13 @@ const ClassifiedCategoryPage = () => {
     // Find the current category to display its name
     const currentCategory = categoriesData?.response?.find(cat => cat.urlName === urlName);
     
-    // Initialize filters state
-    const [filters, setFilters] = useState<ClassifiedFilters>({});
-    // Simple setup: just set the category ID for the page
-    useEffect(() => {
-        if (currentCategory?.categoryId && currentCategory?.name) {
-            console.log('🎯 Setting category for page:', urlName, 'categoryName:', currentCategory.name);
-            setFilters({
-                selectedCategory: currentCategory.categoryId,
-                category: currentCategory.name // This will preselect the dropdown
-                // Leave zipCode, keyword, maxMiles undefined to trigger mostRecent API
-            });
-            console.log('🎯 Filters set with category:', currentCategory.name);
-        }
-    }, [currentCategory?.categoryId, currentCategory?.name, urlName]);
+    // Preselect this category; leaving the other filters unset loads the most recent ads
+    const categoryId = currentCategory?.categoryId;
+    const name = currentCategory?.name;
+    const filters = useMemo<ClassifiedFilters>(
+        () => (categoryId && name ? { selectedCategory: categoryId, category: name } : {}),
+        [categoryId, name]
+    );
     
     console.log('🎯 Category page loaded - urlName:', urlName, 'categoryId:', currentCategory?.categoryId);
     console.log('🎯 Filters state:', filters);

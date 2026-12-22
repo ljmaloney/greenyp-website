@@ -50,13 +50,3 @@ export const htmlToMarkdown = (html: string | null | undefined): string => {
         .replace(/&amp;/gi, '&')
         .trim();
 };
-
-const cleanTextBox = (text: string | null | undefined): string => {
-    if (!text) return '';
-    return text
-        .replace(/"/g, '')
-        .replace(/[\u2013\u2014]/g, "-")// Remove all double quotes
-        .replace(/[\u0000-\u001F]/g, c => c === '\n' ? '\n' : '') // Remove control characters
-        .replace(/[ \t]+/g, ' ') // Multiple spaces to single space
-        .trim();
-};

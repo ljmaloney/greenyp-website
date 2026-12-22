@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ClassifiedFilters } from '@/types/classifieds';
 import ClassifiedCard from './ClassifiedCard';
 import SearchClassifiedsCard from './SearchClassifiedsCard';
@@ -12,13 +12,14 @@ interface ClassifiedsListProps {
 
 const ClassifiedsList = ({ filters, categoryName }: ClassifiedsListProps) => {
   const [currentFilters, setCurrentFilters] = useState<ClassifiedFilters>(filters);
+  const [previousFilters, setPreviousFilters] = useState<ClassifiedFilters>(filters);
   const { data: classifieds, isLoading, error } = useClassifieds(currentFilters, categoryName);
 
-  // Update currentFilters when filters prop changes (e.g., navigation to category page)
-  useEffect(() => {
-    console.log('🔄 ClassifiedsList - filters prop changed:', filters);
+  // Start over when the filters prop changes (e.g., navigation to a category page)
+  if (filters !== previousFilters) {
+    setPreviousFilters(filters);
     setCurrentFilters(filters);
-  }, [filters]);
+  }
 
   const handleSearch = (newFilters: ClassifiedFilters) => {
     setCurrentFilters(newFilters);

@@ -1,3 +1,4 @@
+import type { CardTokenData } from '@/types/payment';
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate, useParams } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
@@ -121,6 +122,18 @@ const PaymentLayout = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
+const toBillingInfo = (customer: CustomerData): BillingInformation => ({
+  firstName: customer.firstName || '',
+  lastName: customer.lastName || '',
+  email: customer.emailAddress || '',
+  phone: normalizePhoneForSquare(customer.phoneNumber || ''),
+  address: customer.address || '',
+  address2: '',
+  city: customer.city || '',
+  state: customer.state || '',
+  zipCode: customer.postalCode || ''
+});
+
 const Payment = () => {
   const [searchParams] = useSearchParams();
   const params = useParams<{ classifiedId?: string }>(); // Extract path parameter
@@ -135,8 +148,8 @@ const Payment = () => {
   
   // State management
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(!!classifiedId);
+  const [error, setError] = useState<string | null>(classifiedId ? null : 'Classified ID is required');
   const [isProcessing, setIsProcessing] = useState(false);
   
   // Reference to track if data has been fetched to prevent infinite loops
@@ -167,10 +180,6 @@ const Payment = () => {
   useEffect(() => {
     // Skip if we've already fetched data or don't have a classifiedId
     if (dataFetchedRef.current || !classifiedId) {
-      if (!classifiedId) {
-        setError('Classified ID is required');
-        setIsLoading(false);
-      }
       return;
     }
     
@@ -198,6 +207,7 @@ const Payment = () => {
             classified: data.response.classified,
             customer: data.response.customer
           });
+          setBillingInfo(toBillingInfo(data.response.customer));
         } else {
           throw new Error('Invalid response format from classified API');
         }
@@ -213,37 +223,7 @@ const Payment = () => {
   }, [classifiedId]); // Only depend on classifiedId to prevent infinite loops
 
   // Prepare copy from ad data for the PaymentInformationCard component
-  const copyFromAdData: BillingInformation | undefined = paymentData?.customer ? {
-    firstName: paymentData.customer.firstName || '',
-    lastName: paymentData.customer.lastName || '',
-    email: paymentData.customer.emailAddress || '',
-    phone: normalizePhoneForSquare(paymentData.customer.phoneNumber || ''),
-    address: paymentData.customer.address || '',
-    address2: '',
-    city: paymentData.customer.city || '',
-    state: paymentData.customer.state || '',
-    zipCode: paymentData.customer.postalCode || ''
-  } : undefined;
-  
-  // Initialize billing info from customer data (optional if you want to pre-fill)
-  useEffect(() => {
-    if (paymentData?.customer) {
-      // Only initialize if billing info is empty
-      if (!billingInfo.firstName && !billingInfo.lastName && !billingInfo.email) {
-        setBillingInfo({
-          firstName: paymentData.customer.firstName || '',
-          lastName: paymentData.customer.lastName || '',
-          email: paymentData.customer.emailAddress || '',
-          phone: normalizePhoneForSquare(paymentData.customer.phoneNumber || ''),
-          address: paymentData.customer.address || '',
-          address2: '',
-          city: paymentData.customer.city || '',
-          state: paymentData.customer.state || '',
-          zipCode: paymentData.customer.postalCode || ''
-        });
-      }
-    }
-  }, [paymentData?.customer]);
+  const copyFromAdData = paymentData?.customer ? toBillingInfo(paymentData.customer) : undefined;
 
   // Get the customer email for validation
   const getCustomerEmail = () => {
@@ -321,7 +301,7 @@ const Payment = () => {
   };
 
   // Function to process the Square payment - receives token from ReactSquareCard
-  const processSquarePayment = async (tokenData: any) => {
+  const processSquarePayment = async (tokenData: CardTokenData) => {
     setIsProcessing(true);
     
     if (!classifiedId || !paymentData) {

@@ -62,7 +62,7 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        Chevron: ({ orientation }: any) => {
+        Chevron: ({ orientation }: { orientation?: "up" | "down" | "left" | "right" }) => {
           if (orientation === "left") return <ChevronLeft className="h-4 w-4" />
           if (orientation === "right") return <ChevronRight className="h-4 w-4" />
           return <ChevronDown className="h-3.5 w-3.5 opacity-60" />

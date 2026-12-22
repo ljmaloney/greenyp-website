@@ -8,5 +8,5 @@ export interface ProductFormData {
   availableQuantity: number;
   containerSize: string;
   description: string;
-  attributes: Record<string, any>;
+  attributes: Record<string, unknown>;
 }

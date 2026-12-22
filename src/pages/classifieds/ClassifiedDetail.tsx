@@ -53,6 +53,11 @@ const ClassifiedDetail = () => {
     }
   }, [searchParams, setSearchParams]);
 
+  // Show the banner after a payment; the effect below then removes the parameter from the URL
+  if (searchParams.get('paymentSuccess') === 'true' && !showSuccessBanner) {
+    setShowSuccessBanner(true);
+  }
+
   // Safari-safe payment success parameter handling
   useEffect(() => {
     try {
@@ -64,8 +69,6 @@ const ClassifiedDetail = () => {
       });
       
       if (paymentSuccess === 'true') {
-        console.log('✅ Payment success detected, showing banner');
-        setShowSuccessBanner(true);
         // Safari-safe parameter removal
         const newSearchParams = new URLSearchParams();
         for (const [key, value] of searchParams.entries()) {
@@ -132,7 +135,7 @@ const ClassifiedDetail = () => {
   };
 
   const handleBackClick = () => {
-    const fromPath = (location.state as any)?.from;
+    const fromPath = (location.state as { from?: string } | null)?.from;
     if (fromPath) {
       console.log('🔙 Navigating back to source page:', fromPath);
       navigate(fromPath);

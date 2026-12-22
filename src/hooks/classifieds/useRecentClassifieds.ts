@@ -1,4 +1,5 @@
-
+import type { APIErrorMessage } from '@/types/responseBody';
+import type { ApiClient } from '@/utils/apiClient';
 import { useQuery } from '@tanstack/react-query';
 import { useApiClient } from '@/hooks/useApiClient';
 
@@ -27,7 +28,7 @@ interface RecentClassifiedResponse {
 
 interface ApiResponse {
   response: RecentClassifiedResponse[] | null;
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
 }
 
 // Convert API response to our existing Classified interface
@@ -50,7 +51,7 @@ const convertToClassified = (item: RecentClassifiedResponse) => ({
   perUnitType: item.perUnitType
 });
 
-const fetchRecentClassifieds = async (apiClient: any) => {
+const fetchRecentClassifieds = async (apiClient: ApiClient) => {
   console.log('Fetching recent classifieds...');
   
   const response: ApiResponse = await apiClient.get('/classified/mostRecent?number=9');

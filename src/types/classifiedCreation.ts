@@ -1,4 +1,4 @@
-
+import type { APIErrorMessage } from './responseBody';
 export interface ClassifiedCreationResponse {
   classifiedId: string;
   title: string;
@@ -15,5 +15,5 @@ export interface ClassifiedCreationResponse {
 
 export interface ClassifiedCreationApiResponse {
   response: ClassifiedCreationResponse;
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
 }

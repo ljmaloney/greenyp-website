@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ContactFormData, Contact } from "@/types/contact";
 import { useToast } from "@/hooks/use-toast";
 import { validateContactForm } from "@/utils/contactValidation";
@@ -32,11 +32,13 @@ export const useContactForm = (
   const { toast } = useToast();
 
   // Set pre-selected location when provided
-  useEffect(() => {
+  const [appliedLocationId, setAppliedLocationId] = useState<string | undefined>(undefined);
+  if (preSelectedLocationId !== appliedLocationId) {
+    setAppliedLocationId(preSelectedLocationId);
     if (preSelectedLocationId) {
       setFormData(prev => ({ ...prev, producerLocationId: preSelectedLocationId }));
     }
-  }, [preSelectedLocationId]);
+  }
 
   const handleChange = (field: keyof ContactFormData, value: string) => {
     setFormData(prev => {

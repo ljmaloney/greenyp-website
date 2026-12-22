@@ -1,3 +1,4 @@
+import type { APIErrorMessage } from '@/types/responseBody';
 import { API_CONFIG } from '@/config/api';
 
 interface FileUploadOptions {
@@ -5,13 +6,13 @@ interface FileUploadOptions {
   headers?: Record<string, string>;
 }
 
-interface FileUploadResponse<T = any> {
+interface FileUploadResponse<T = unknown> {
   response: T;
   status: number;
   success: boolean;
   message?: string;
   error?: string;
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
 }
 
 class ApiFileClient {
@@ -148,10 +149,10 @@ class ApiFileClient {
       console.error('❌ FILE CLIENT - Request failed:', error);
       
       if (error instanceof Error) {
-        throw new Error(`File upload failed: ${error.message}`);
+        throw new Error(`File upload failed: ${error.message}`, { cause: error });
       }
       
-      throw new Error('File upload failed: Unknown error');
+      throw new Error('File upload failed: Unknown error', { cause: error });
     }
   }
 

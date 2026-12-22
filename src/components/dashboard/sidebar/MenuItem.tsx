@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 interface MenuItemData {
   label: string;
-  icon: React.ComponentType<any>;
+  icon: React.ComponentType<{ className?: string }>;
   href: string;
   enabled: boolean;
   upgradeHref?: string;

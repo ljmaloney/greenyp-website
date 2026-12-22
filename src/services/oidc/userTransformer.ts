@@ -4,7 +4,7 @@ import { UserInfo } from './types';
 
 export class OIDCUserTransformer {
   // Helper method to decode JWT token and extract claims
-  private decodeJWT(token: string): any {
+  private decodeJWT(token: string): Record<string, unknown> | null {
     try {
       const base64Url = token.split('.')[1];
       const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
@@ -112,7 +112,7 @@ export class OIDCUserTransformer {
     
     // Handle Keycloak-style nested roles with proper type checking
     if (!rawRoles && profileRealmAccess && typeof profileRealmAccess === 'object' && profileRealmAccess !== null) {
-      const realmAccess = profileRealmAccess as any;
+      const realmAccess = profileRealmAccess as { roles?: unknown };
       if (realmAccess.roles) {
         rawRoles = realmAccess.roles;
       }
@@ -120,7 +120,7 @@ export class OIDCUserTransformer {
     
     // Handle resource-specific roles with proper type checking
     if (!rawRoles && profileResourceAccess && typeof profileResourceAccess === 'object' && profileResourceAccess !== null) {
-      const resourceAccess = profileResourceAccess as Record<string, any>;
+      const resourceAccess = profileResourceAccess as Record<string, { roles?: unknown }>;
       // Look for roles in any resource
       for (const resource in resourceAccess) {
         if (resourceAccess[resource] && resourceAccess[resource].roles) {
@@ -138,7 +138,7 @@ export class OIDCUserTransformer {
     });
     
     // Ensure we always have an array of roles
-    let roles: string[] = [];
+    let roles: string[];
     if (Array.isArray(rawRoles)) {
       roles = rawRoles;
     } else if (typeof rawRoles === 'string') {

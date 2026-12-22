@@ -1,11 +1,13 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from 'react-router-dom';
 
 const SystemErrorCard = () => {
+  const [errorCode] = useState(() => Math.random().toString(36).slice(2, 10).toUpperCase());
+
   const handleRetry = () => {
     window.location.reload();
   };
@@ -40,7 +42,7 @@ const SystemErrorCard = () => {
         </div>
         
         <div className="text-xs text-gray-400 mt-6">
-          Error Code: SYS-{Math.random().toString(36).substr(2, 8).toUpperCase()}
+          Error Code: SYS-{errorCode}
         </div>
       </CardContent>
     </Card>

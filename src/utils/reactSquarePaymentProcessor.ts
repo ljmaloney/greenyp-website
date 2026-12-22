@@ -1,4 +1,5 @@
-
+import type { CardTokenData } from '@/types/payment';
+import type { ApiClient } from '@/utils/apiClient';
 export interface PaymentResponse {
   paymentStatus: string;
   orderRef?: string;
@@ -12,16 +13,23 @@ export interface ProcessPaymentResult {
   error?: string;
 }
 
+type PaymentApiResult = {
+  response?: { success?: boolean; referenceId?: string };
+  orderRef?: string;
+  paymentRef?: string;
+  receiptNumber?: string;
+};
+
 export const processReactSquarePayment = async (
-  tokenData: any,
+  tokenData: CardTokenData,
   referenceId: string,
-  apiClient: any,
+  apiClient: ApiClient,
   emailValidationToken: string,
   paymentType: 'SUBSCRIPTION' | 'CLASSIFIED' | 'PAYMENT_UPDATE' = 'CLASSIFIED',
   options?: { 
     isSubscription?: boolean,
-    billingContact?: any,
-    billingAddress?: any
+    billingContact?: { firstName?: string; lastName?: string; email?: string; phone?: string; companyName?: string },
+    billingAddress?: { address?: string; address2?: string; city?: string; state?: string; zipCode?: string }
   }
 ): Promise<ProcessPaymentResult> => {
   console.log('💳 Processing React Square payment...', {
@@ -88,7 +96,7 @@ export const processReactSquarePayment = async (
     console.log('🚀 Sending payment payload to ' + apiUrl + ':', paymentPayload);
 
     // Make the actual API call
-        const response = await apiClient.post(apiUrl, paymentPayload);
+        const response = await apiClient.post<{ success?: boolean; referenceId?: string }>(apiUrl, paymentPayload) as PaymentApiResult;
 
         // Handle successful response
         console.log('✅ Payment API response:', response);

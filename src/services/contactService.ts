@@ -1,5 +1,5 @@
-
-import { apiClient } from '@/utils/apiClient';
+import type { APIErrorMessage } from '@/types/responseBody';
+import { apiClient, type ApiClient } from '@/utils/apiClient';
 
 export interface Contact {
   contactId: string;
@@ -21,11 +21,11 @@ export interface Contact {
 
 export interface ContactsResponse {
   response: Contact[];
-  errorMessageApi: string | null;
+  errorMessageApi: APIErrorMessage | null;
 }
 
 // Create a function that accepts an API client for dependency injection
-export const createContactService = (authenticatedApiClient: any) => ({
+export const createContactService = (authenticatedApiClient: ApiClient) => ({
   async fetchContacts(producerId: string, activeOnly: boolean = false): Promise<Contact[]> {
     console.log('👥 Fetching contacts for producer:', producerId, 'activeOnly:', activeOnly);
     
@@ -37,7 +37,7 @@ export const createContactService = (authenticatedApiClient: any) => ({
       console.log('👥 Contacts response:', data);
       
       if (data.errorMessageApi) {
-        throw new Error(data.errorMessageApi);
+        throw new Error(data.errorMessageApi.displayMessage);
       }
       
       return data.response || [];
@@ -58,7 +58,7 @@ export const createContactService = (authenticatedApiClient: any) => ({
       console.log('👥 Location contacts response:', data);
       
       if (data.errorMessageApi) {
-        throw new Error(data.errorMessageApi);
+        throw new Error(data.errorMessageApi.displayMessage);
       }
       
       return data.response || [];
@@ -87,7 +87,7 @@ export const createContactService = (authenticatedApiClient: any) => ({
     }
   },
 
-  async updateContact(locationId: string, contactData: any): Promise<any> {
+  async updateContact(locationId: string, contactData: unknown): Promise<unknown> {
     console.log('📝 Updating contact:', contactData);
     
     const endpoint = `/producer/location/${locationId}/contact`;
@@ -120,7 +120,7 @@ export const fetchContacts = async (producerId: string): Promise<Contact[]> => {
     console.log('👥 Contacts response:', data);
     
     if (data.errorMessageApi) {
-      throw new Error(data.errorMessageApi);
+      throw new Error(data.errorMessageApi.displayMessage);
     }
     
     return data.response;
@@ -141,7 +141,7 @@ export const fetchLocationContacts = async (producerId: string, locationId: stri
     console.log('👥 Location contacts response:', data);
     
     if (data.errorMessageApi) {
-      throw new Error(data.errorMessageApi);
+      throw new Error(data.errorMessageApi.displayMessage);
     }
     
     return data.response;

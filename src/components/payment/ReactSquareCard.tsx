@@ -1,5 +1,8 @@
+import type { CardTokenData } from '@/types/payment';
 import React from 'react';
 import { CreditCard, PaymentForm } from 'react-square-web-payments-sdk';
+
+type TokenizeArgs = Parameters<React.ComponentProps<typeof PaymentForm>['cardTokenizeResponseReceived']>;
 
 interface ReactSquareCardProps {
   billingContact: {
@@ -14,7 +17,7 @@ interface ReactSquareCardProps {
     state: string;
     zipCode: string;
   };
-  onPaymentSuccess: (tokenData: any) => void;
+  onPaymentSuccess: (tokenData: CardTokenData) => void;
   onPaymentError: (error: string) => void;
   isProcessing: boolean;
   buttonText: string;
@@ -34,7 +37,7 @@ const ReactSquareCard: React.FC<ReactSquareCardProps> = ({
   error,
   paymentType
 }) => {
-  const handleCardTokenization = React.useCallback(async (result: any, verifiedBuyer?: any) => {
+  const handleCardTokenization = React.useCallback(async (...[result, verifiedBuyer]: TokenizeArgs) => {
     if (result.status === 'OK') {
       const tokenData = {
         token: result.token,
@@ -46,7 +49,7 @@ const ReactSquareCard: React.FC<ReactSquareCardProps> = ({
       };
       onPaymentSuccess(tokenData);
     } else {
-      const errorMessage = result.errors?.[0]?.detail || 'Payment processing failed';
+      const errorMessage = ('errors' in result && result.errors?.[0]?.message) || 'Payment processing failed';
       onPaymentError(errorMessage);
     }
   }, [billingContact, billingAddress, onPaymentSuccess, onPaymentError]);

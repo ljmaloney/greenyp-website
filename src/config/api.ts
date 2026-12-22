@@ -178,7 +178,7 @@ export const isUsingLocalApi = (): boolean => {
 
 // Development helper - expose functions globally for easy testing in console
 if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-  (window as any).apiConfig = {
+  Object.assign(window, { apiConfig: {
     setApiHost,
     setUseLocalApi,
     resetApiHost,
@@ -186,7 +186,7 @@ if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' |
     currentHost: API_CONFIG.BASE_URL,
     switchToLocal: () => setUseLocalApi(true),
     switchToProduction: () => setUseLocalApi(false)
-  };
+  } });
   console.log('🔧 Development API config helpers available:', {
     currentHost: API_CONFIG.BASE_URL,
     isUsingLocalApi: isUsingLocalApi(),

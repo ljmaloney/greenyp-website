@@ -1,5 +1,5 @@
-
-export const getDisplayPrice = (subscription: any, billingPeriod: 'monthly' | 'yearly') => {
+import type { SubscriptionWithFormatting } from '@/types/subscription';
+export const getDisplayPrice = (subscription: SubscriptionWithFormatting, billingPeriod: 'monthly' | 'yearly') => {
   if (subscription.comingSoon) {
     return "";
   }
@@ -15,7 +15,7 @@ export const getDisplayPrice = (subscription: any, billingPeriod: 'monthly' | 'y
   return subscription.formattedMonthlyPrice;
 };
 
-export const getDisplayPeriod = (subscription: any, billingPeriod: 'monthly' | 'yearly') => {
+export const getDisplayPeriod = (subscription: SubscriptionWithFormatting, billingPeriod: 'monthly' | 'yearly') => {
   if (subscription.comingSoon) {
     return "";
   }
@@ -31,7 +31,7 @@ export const getDisplayPeriod = (subscription: any, billingPeriod: 'monthly' | '
   return "/month";
 };
 
-export const getSavingsText = (subscription: any, billingPeriod: 'monthly' | 'yearly') => {
+export const getSavingsText = (subscription: SubscriptionWithFormatting, billingPeriod: 'monthly' | 'yearly') => {
   if (subscription.comingSoon) {
     return null;
   }

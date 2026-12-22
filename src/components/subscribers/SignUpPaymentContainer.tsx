@@ -10,7 +10,7 @@ import ReactSquareSubscriptionCard from '@/components/subscribers/ReactSquareSub
 import SubscriptionDetailsCard from '@/components/subscribers/SubscriptionDetailsCard';
 import BusinessDetailsCard from '@/components/subscribers/BusinessDetailsCard';
 import { getApiUrl } from '@/config/api';
-import { Producer, PrimaryLocation } from '@/services/accountService';
+import { Contact, Producer, PrimaryLocation } from '@/services/accountService';
 import { normalizePhoneForSquare } from '@/utils/phoneUtils';
 
 interface BillingInformation {
@@ -35,7 +35,7 @@ const SignUpPaymentContainer = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [producer, setProducer] = useState<Producer | null>(null);
   const [primaryLocation, setPrimaryLocation] = useState<PrimaryLocation | null>(null);
-  const [contacts, setContacts] = useState<any[]>([]);
+  const [contacts, setContacts] = useState<Contact[]>([]);
 
   // Fetch subscriptions and line of business data
   const { data: subscriptions, isLoading: subscriptionsLoading } = useSubscriptions();
@@ -128,7 +128,7 @@ const SignUpPaymentContainer = () => {
     };
     
     fetchProducerData();
-  }, [producerId]);
+  }, [producerId, toast]);
 
   // Updated handler to work with new PaymentInformationCard interface
   const handleBillingInfoChange = (updatedBillingInfo: BillingInformation, emailToken: string) => {

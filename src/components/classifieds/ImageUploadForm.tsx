@@ -7,8 +7,8 @@ import ImageUploadZone from './ImageUploadZone';
 import ImageUploadActions from './ImageUploadActions';
 
 interface ImageUploadFormProps {
-  classifiedData: any;
-  packageData: any;
+  classifiedData: unknown;
+  packageData: unknown;
   maxImages: number;
 }
 

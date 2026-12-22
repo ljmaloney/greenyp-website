@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import MDEditor from '@uiw/react-md-editor';
 import '@uiw/react-md-editor/markdown-editor.css';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -76,13 +76,12 @@ const EditBusinessProfileDialog = ({ isOpen, onClose, producer, lineOfBusinessOp
   const { toast } = useToast();
   const apiClient = useApiClient();
 
-  // Initialize form data when dialog opens
-  useEffect(() => {
+  // Load the form when the dialog opens or the producer changes
+  const [loadedFor, setLoadedFor] = useState<{ isOpen: boolean; producer: typeof producer | null }>({ isOpen: false, producer: null });
+  if (isOpen !== loadedFor.isOpen || producer !== loadedFor.producer) {
+    setLoadedFor({ isOpen, producer });
     if (isOpen && producer) {
       const subscription = producer.subscriptions?.[0]; // Get first subscription
-      
-      console.log('Initializing form with producer data:', producer);
-      console.log('Available LOB options:', lineOfBusinessOptions);
       
       setFormData({
         producerId: producer.producerId,
@@ -96,7 +95,7 @@ const EditBusinessProfileDialog = ({ isOpen, onClose, producer, lineOfBusinessOp
         narrative: producer.narrative || ''
       });
     }
-  }, [isOpen, producer, lineOfBusinessOptions]);
+  }
 
 
 
@@ -117,8 +116,8 @@ const EditBusinessProfileDialog = ({ isOpen, onClose, producer, lineOfBusinessOp
     return text
       .replace(/"/g, '')
       .replace(/[\u2013\u2014]/g, "-")// Remove all double quotes
-      .replace(/[\u0000-\u001F]/g, c => c === '\n' ? '\n' : '') // Remove control characters
-      .replace(/[ \t]+/g, ' ') // Multiple spaces to single space
+      .split('').filter(c => c === '\n' || c >= ' ').join('') // Remove control characters
+      .replace(/ +/g, ' ') // Multiple spaces to single space
       .trim();
   };
 
@@ -327,5 +326,4 @@ const EditBusinessProfileDialog = ({ isOpen, onClose, producer, lineOfBusinessOp
     </Dialog>
   );
 };
-// @ts-ignore
 export default EditBusinessProfileDialog;

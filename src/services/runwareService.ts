@@ -23,11 +23,19 @@ export interface GeneratedImage {
   NSFWContent: boolean;
 }
 
+interface RunwareTaskResult extends GeneratedImage {
+  taskType: string;
+  taskUUID: string;
+  connectionSessionUUID?: string;
+  error?: unknown;
+  errorMessage?: string;
+}
+
 export class RunwareService {
   private ws: WebSocket | null = null;
   private apiKey: string | null = null;
   private connectionSessionUUID: string | null = null;
-  private messageCallbacks: Map<string, (data: any) => void> = new Map();
+  private messageCallbacks: Map<string, (data: RunwareTaskResult) => void> = new Map();
   private isAuthenticated: boolean = false;
   private connectionPromise: Promise<void> | null = null;
 
@@ -57,7 +65,7 @@ export class RunwareService {
         }
 
         if (response.data) {
-          response.data.forEach((item: any) => {
+          response.data.forEach((item: RunwareTaskResult) => {
             if (item.taskType === "authentication") {
               console.log("Authentication successful, session UUID:", item.connectionSessionUUID);
               this.connectionSessionUUID = item.connectionSessionUUID;

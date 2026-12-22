@@ -1,8 +1,9 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button.tsx";
 import { TimePicker } from "@/components/ui/time-picker.tsx";
 import { Edit, Trash2 } from 'lucide-react';
+import { normalizeTime } from '@/utils/timeFormat';
 
 interface LocationHour {
   locationHoursId?: string;
@@ -33,11 +34,13 @@ const LocationHourRow = ({
   const [openTime, setOpenTime] = useState(hour.openTime || '9:00 AM');
   const [closeTime, setCloseTime] = useState(hour.closeTime || '5:00 PM');
 
-  // Update local state when hour prop changes (e.g., when editing starts)
-  useEffect(() => {
+  // Update local state when the saved hours change
+  const [savedHours, setSavedHours] = useState({ openTime: hour.openTime, closeTime: hour.closeTime });
+  if (hour.openTime !== savedHours.openTime || hour.closeTime !== savedHours.closeTime) {
+    setSavedHours({ openTime: hour.openTime, closeTime: hour.closeTime });
     if (hour.openTime) setOpenTime(hour.openTime);
     if (hour.closeTime) setCloseTime(hour.closeTime);
-  }, [hour.openTime, hour.closeTime]);
+  }
 
   if (isEditing) {
     return (
@@ -46,7 +49,7 @@ const LocationHourRow = ({
           <div className="min-w-[100px]">
             <span className="font-medium text-gray-900">{formatDayName(hour.dayOfWeek)}</span>
           </div>
-          <div className="flex items-center gap-2 flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-1">
             <TimePicker
               value={openTime}
               onChange={setOpenTime}
@@ -66,7 +69,7 @@ const LocationHourRow = ({
           <div className="flex gap-2 flex-shrink-0">
             <Button 
               size="sm" 
-              onClick={() => onSave(hour.dayOfWeek, openTime, closeTime)} 
+              onClick={() => onSave(hour.dayOfWeek, normalizeTime(openTime, 'AM'), normalizeTime(closeTime, 'PM'))} 
               className="bg-greenyp-600 hover:bg-greenyp-700"
             >
               Save

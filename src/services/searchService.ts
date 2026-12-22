@@ -74,7 +74,7 @@ export class SearchService {
    * @param categories Available categories for mapping
    * @returns SearchParams object
    */
-  static buildSearchParams(searchParams: URLSearchParams, categories?: any[]): SearchParams {
+  static buildSearchParams(searchParams: URLSearchParams, categories?: { lineOfBusinessId: string }[]): SearchParams {
     const zipCode = searchParams.get('zipCode') || '';
     const keywords = searchParams.get('searchText') || ''; // Map from old parameter name
     const categoryParam = searchParams.get('category') || '';

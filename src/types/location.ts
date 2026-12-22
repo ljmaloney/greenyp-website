@@ -1,11 +1,11 @@
 
 export interface LocationFormData {
-    emailAddress: any;
+    emailAddress: string;
     cellPhoneNumber: string;
-    phoneNumber: any;
+    phoneNumber: string;
     title: string;
-    lastName: any;
-    firstName: any;
+    lastName: string;
+    firstName: string;
     genericContactName: string;
     displayContactType: string;
   locationId?: string;

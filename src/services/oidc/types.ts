@@ -1,4 +1,4 @@
-
+import type { User } from 'oidc-client-ts';
 export interface UserInfo {
   sub: string;
   email: string;
@@ -7,7 +7,7 @@ export interface UserInfo {
 }
 
 export interface OIDCEventHandlers {
-  onUserLoaded: (user: any) => void;
+  onUserLoaded: (user: User) => void;
   onUserUnloaded: () => void;
   onAccessTokenExpired: () => void;
   onAccessTokenExpiring: () => void;

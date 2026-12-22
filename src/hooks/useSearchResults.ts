@@ -213,7 +213,7 @@ export const useSearchResults = () => {
         if (categoryId) searchParams.set('category', categoryId);
         if (searchText) searchParams.set('searchText', searchText);
         
-        const params = SearchService.buildSearchParams(searchParams, categories);
+        const params = SearchService.buildSearchParams(searchParams, categoryId ? [{ lineOfBusinessId: categoryId }] : undefined);
         
         console.log('🔍 HOOK - Fetching search results with SearchService...');
         const data = await SearchService.search(params);

@@ -36,19 +36,19 @@ export const useLocationCache = () => {
     queryClient.invalidateQueries({ queryKey: ['locations-cache', producerId] });
   };
 
-  const updateLocationCache = (updatedLocation: Location) => {
+  const updateLocationCache = (updatedLocation: Partial<Location>) => {
     queryClient.setQueryData(['locations-cache', producerId], (oldData: Location[] | undefined) => {
-      if (!oldData) return [updatedLocation];
+      if (!oldData) return [updatedLocation as Location];
       
       const existingIndex = oldData.findIndex(loc => loc.locationId === updatedLocation.locationId);
       if (existingIndex >= 0) {
-        // Update existing location
+        // Merge, because the edit form does not include everything (e.g. opening hours)
         const newData = [...oldData];
-        newData[existingIndex] = updatedLocation;
+        newData[existingIndex] = { ...oldData[existingIndex], ...updatedLocation };
         return newData;
       } else {
         // Add new location
-        return [...oldData, updatedLocation];
+        return [...oldData, updatedLocation as Location];
       }
     });
   };

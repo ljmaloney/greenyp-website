@@ -6,7 +6,7 @@ export const useSignUpForm = (selectedPlan: string) => {
   const form = useSignUpFormConfig(selectedPlan);
   const { loading, error, isSystemError, isDuplicateEmail, handleSubmit, resetError } = useSignUpSubmission();
 
-  const onSubmit = (data: any, selectedSubscription: any, categories: any[]) => {
+  const onSubmit = (...[data, selectedSubscription, categories]: Parameters<typeof handleSubmit>) => {
     handleSubmit(data, selectedSubscription, categories);
   };
 

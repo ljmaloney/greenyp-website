@@ -11,6 +11,7 @@ import SignUpFormHeader from './SignUpFormHeader';
 import SignUpFormSubmitSection from './SignUpFormSubmitSection';
 import SystemErrorCard from './SystemErrorCard';
 import SignUpErrorHandler from './SignUpErrorHandler';
+import type { SignUpFormSchema } from '@/utils/signUpValidation';
 import { findSubscriptionMatch } from '@/utils/subscriptionMatching';
 
 interface SignUpFormProps {
@@ -34,7 +35,7 @@ const SignUpForm = ({ selectedPlan }: SignUpFormProps) => {
     totalSubscriptions: subscriptions?.length
   });
 
-  const handleSubmit = (data: any) => {
+  const handleSubmit = (data: SignUpFormSchema) => {
     console.log('📋 SignUpForm: Form submission triggered');
     console.log('📝 SignUpForm: Form data processed, calling onSubmit');
     onSubmit(data, selectedSubscription, categories);

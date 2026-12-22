@@ -33,7 +33,7 @@ export const fetchProducerProfiles = async (lineOfBusinessId: string): Promise<P
   
   // Transform the API response to match the expected ProducerListing type
   if (data.response && Array.isArray(data.response)) {
-    const transformedResponse = data.response.map((producer: any) => {
+    const transformedResponse = data.response.map((producer: Partial<ProducerListing>) => {
       // Ensure all required fields are present with proper defaults
       const transformed: ProducerListing = {
         producerId: producer.producerId || '',
@@ -70,7 +70,7 @@ export const fetchProducerProfilesByLobUrl = async (lobUrl: string, mostRecent: 
   
   // Transform the API response to match the expected ProducerListing type
   if (data.response && Array.isArray(data.response)) {
-    const transformedResponse = data.response.map((producer: any) => {
+    const transformedResponse = data.response.map((producer: Partial<ProducerListing>) => {
       // Ensure all required fields are present with proper defaults
       const transformed: ProducerListing = {
         producerId: producer.producerId || '',

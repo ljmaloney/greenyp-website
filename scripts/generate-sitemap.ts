@@ -17,7 +17,7 @@ async function fetchCategories(): Promise<{ urlLob: string; lineOfBusinessId: st
     const data = await response.json();
     const categories = data.response || data;
     if (!Array.isArray(categories)) return [];
-    return categories.map((c: any) => ({
+    return categories.map((c: { urlLob: string; lineOfBusinessId: string }) => ({
       urlLob: c.urlLob,
       lineOfBusinessId: c.lineOfBusinessId,
     }));
@@ -34,8 +34,8 @@ async function fetchClassifiedCategories(): Promise<{ urlName: string }[]> {
     const categories = data.response || data;
     if (!Array.isArray(categories)) return [];
     return categories
-      .filter((c: any) => c.urlName)
-      .map((c: any) => ({ urlName: c.urlName }));
+      .filter((c: { urlName?: string }) => c.urlName)
+      .map((c: { urlName: string }) => ({ urlName: c.urlName }));
   } catch {
     return [];
   }

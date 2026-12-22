@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,6 +10,10 @@ import { Search } from 'lucide-react';
 interface SearchFormProps {
   showHeading?: boolean;
 }
+
+const DISTANCE_OPTIONS = ['15', '25', '50', '75', '100', '150'];
+
+const isCustomDistanceValue = (distance: string) => !!distance && !DISTANCE_OPTIONS.includes(distance);
 
 const SearchForm = ({ showHeading = true }: SearchFormProps) => {
   const [searchParams] = useSearchParams();
@@ -23,31 +27,26 @@ const SearchForm = ({ showHeading = true }: SearchFormProps) => {
   const initialSearchText = searchParams.get('searchText') || '';
   
   const [zipCode, setZipCode] = useState(initialZipCode);
-  const [distance, setDistance] = useState(initialDistance);
-  const [customDistance, setCustomDistance] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [distance, setDistance] = useState(isCustomDistanceValue(initialDistance) ? '' : initialDistance);
+  const [customDistance, setCustomDistance] = useState(isCustomDistanceValue(initialDistance) ? initialDistance : '');
+  const [chosenCategory, setSelectedCategory] = useState(initialCategory);
+  // Category pages always search within their own category
+  const selectedCategory = lineOfBusinessId || chosenCategory;
   const [searchText, setSearchText] = useState(initialSearchText);
-  const [isCustomDistance, setIsCustomDistance] = useState(false);
+  const [isCustomDistance, setIsCustomDistance] = useState(isCustomDistanceValue(initialDistance));
+  const [previousDistance, setPreviousDistance] = useState(initialDistance);
   
   const { data: categories } = useCategories();
 
-  // Check if the initial distance is a custom value (not in predefined options)
-  const distanceOptions = ['15', '25', '50', '75', '100', '150'];
-  
-  useEffect(() => {
-    if (initialDistance && !distanceOptions.includes(initialDistance)) {
+  // Follow the URL when it changes to a distance that is not one of the options
+  if (initialDistance !== previousDistance) {
+    setPreviousDistance(initialDistance);
+    if (isCustomDistanceValue(initialDistance)) {
       setIsCustomDistance(true);
       setCustomDistance(initialDistance);
       setDistance('');
     }
-  }, [initialDistance]);
-
-  // Update selected category when lineOfBusinessId changes (for category pages)
-  useEffect(() => {
-    if (lineOfBusinessId && lineOfBusinessId !== selectedCategory) {
-      setSelectedCategory(lineOfBusinessId);
-    }
-  }, [lineOfBusinessId, selectedCategory]);
+  }
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,7 +128,7 @@ const SearchForm = ({ showHeading = true }: SearchFormProps) => {
                     <SelectValue placeholder="Select distance" />
                   </SelectTrigger>
                   <SelectContent>
-                    {distanceOptions.map((option) => (
+                    {DISTANCE_OPTIONS.map((option) => (
                       <SelectItem key={option} value={option}>
                         {option} miles
                       </SelectItem>

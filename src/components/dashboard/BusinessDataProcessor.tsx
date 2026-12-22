@@ -1,5 +1,6 @@
 
 import { Producer } from '@/services/accountService';
+import type { LineOfBusiness } from '@/services/lineOfBusinessService';
 import { useLineOfBusiness } from '@/hooks/useLineOfBusiness';
 
 export interface BusinessData {
@@ -14,7 +15,7 @@ export interface BusinessData {
 
 interface BusinessDataProcessorProps {
   producer: Producer;
-  children: (data: { businessData: BusinessData; lineOfBusinessName: string; lineOfBusinessOptions: any[] }) => React.ReactNode;
+  children: (data: { businessData: BusinessData; lineOfBusinessName: string; lineOfBusinessOptions: LineOfBusiness[] }) => React.ReactNode;
 }
 
 const BusinessDataProcessor = ({ producer, children }: BusinessDataProcessorProps) => {

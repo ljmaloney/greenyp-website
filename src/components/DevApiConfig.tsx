@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { API_CONFIG, setApiHost, resetApiHost, setImageHost, resetImageHost, setUseLocalApi } from '../config/api';
@@ -9,18 +9,15 @@ const DevApiConfig = () => {
   const [customHost, setCustomHost] = useState('');
   const [customImageHost, setCustomImageHost] = useState('');
   const [isVisible, setIsVisible] = useState(false);
-  const [isUsingLocalApi, setIsUsingLocalApi] = useState(false);
-
-  // Check local storage on mount
-  useEffect(() => {
+  const [isUsingLocalApi, setIsUsingLocalApi] = useState(() => {
     try {
-      const storedHost = localStorage.getItem('API_HOST');
-      const useLocalApi = localStorage.getItem('USE_LOCAL_API') === 'true';
-      setIsUsingLocalApi(useLocalApi || (storedHost === 'http://localhost:8081'));
+      return localStorage.getItem('USE_LOCAL_API') === 'true'
+        || localStorage.getItem('API_HOST') === 'http://localhost:8081';
     } catch (error) {
       console.warn('Could not access localStorage:', error);
+      return false;
     }
-  }, []);
+  });
 
   const environments = [
     { name: 'Local', url: 'http://localhost:8081', imageUrl: 'http://localhost:8081' },

@@ -1,15 +1,15 @@
-
+import type { SubscriptionWithFormatting } from '@/types/subscription';
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Check } from 'lucide-react';
 
 interface PricingCardProps {
-  subscription: any;
+  subscription: SubscriptionWithFormatting;
   billingPeriod: 'monthly' | 'yearly';
   onSubscriptionClick: (subscriptionId: string) => void;
-  getDisplayPrice: (subscription: any) => string;
-  getDisplayPeriod: (subscription: any) => string;
-  getSavingsText: (subscription: any) => string | null;
+  getDisplayPrice: (subscription: SubscriptionWithFormatting) => string;
+  getDisplayPeriod: (subscription: SubscriptionWithFormatting) => string;
+  getSavingsText: (subscription: SubscriptionWithFormatting) => string | null;
 }
 
 const PricingCard = ({ 

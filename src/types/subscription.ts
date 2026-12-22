@@ -4,7 +4,7 @@ export interface APISubscriptionFeature {
   sortOrder: number;
   display: boolean;
   featureName: string;
-  configMap: Record<string, any> | null;
+  configMap: Record<string, number> | null;
 }
 
 export interface SubscriptionFeature {

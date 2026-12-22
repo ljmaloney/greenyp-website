@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useToast } from "@/hooks/use-toast";
 import { useLocations } from "@/hooks/useLocations";
@@ -21,7 +21,9 @@ export const useLocationHours = (locationId: string) => {
   const { toast } = useToast();
 
   // Load existing hours from the location data
-  useEffect(() => {
+  const [loadedFor, setLoadedFor] = useState<{ locations: typeof locations; locationId: string }>({ locations: undefined, locationId });
+  if (locations !== loadedFor.locations || locationId !== loadedFor.locationId) {
+    setLoadedFor({ locations, locationId });
     if (locations) {
       const location = locations.find(loc => loc.locationId === locationId);
       if (location?.locationHours) {
@@ -33,7 +35,7 @@ export const useLocationHours = (locationId: string) => {
         })));
       }
     }
-  }, [locations, locationId]);
+  }
 
   const saveHours = async (hourData: LocationHour, isUpdate: boolean = false) => {
     try {
