@@ -3,7 +3,6 @@ import React from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Link } from 'react-router-dom';
 import CategoryNavigationBar from './CategoryNavigationBar';
-import GreenYPLogo from './GreenYPLogo';
 import {Leaf} from "lucide-react";
 import greenypLogo from '@/assets/greenyp-logo.png';
 

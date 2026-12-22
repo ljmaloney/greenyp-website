@@ -4,7 +4,6 @@ import { useParams } from 'react-router-dom';
 import SubscribersHeader from '@/components/SubscribersHeader';
 import Footer from '@/components/Footer';
 import CategoryHeroSection from '@/components/category/CategoryHeroSection';
-import CategoryCTASection from '@/components/category/CategoryCTASection';
 import CategoryPageLoadingState from '@/components/category/CategoryPageLoadingState';
 import CategoryPageErrorState from '@/components/category/CategoryPageErrorState';
 import { useCategories } from '@/hooks/useCategories';

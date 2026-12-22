@@ -1,6 +1,5 @@
 import React from 'react';
 import { CreditCard, PaymentForm } from 'react-square-web-payments-sdk';
-import { getSquareConfig } from '@/utils/squareConfig';
 
 interface ReactSquareCardProps {
   billingContact: {

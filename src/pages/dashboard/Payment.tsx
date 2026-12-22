@@ -6,7 +6,6 @@ import { usePaymentMethod } from '@/hooks/usePaymentMethod';
 import { useUpdatePaymentMethod } from '@/hooks/useUpdatePaymentMethod';
 import SavedPaymentMethod from '@/components/dashboard/payment/SavedPaymentMethod';
 import SavedBillingAddress from '@/components/dashboard/payment/SavedBillingAddress';
-import UpdatePaymentMethodDialog from '@/components/dashboard/payment/UpdatePaymentMethodDialog';
 import UpdatePaymentMethod from '@/components/dashboard/payment/UpdatePaymentMethod';
 import { Button } from '@/components/ui/button';
 import { Edit } from 'lucide-react';
