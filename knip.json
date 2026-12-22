@@ -1,0 +1,35 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/*.ts",
+    "e2e/**/*.spec.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx,css}",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts"
+  ],
+  "include": [
+    "files",
+    "dependencies",
+    "unlisted",
+    "unresolved"
+  ],
+  "ignore": [
+    "src/pages/dashboard/Upgrade.tsx",
+    "src/components/dashboard/UpgradeHeader.tsx",
+    "src/pages/subscribers/NotFound.tsx"
+  ],
+  "ignoreDependencies": [
+    "@radix-ui/react-(accordion|aspect-ratio|avatar|context-menu|hover-card|menubar|navigation-menu|progress|scroll-area|slider|tabs|toggle|toggle-group|tooltip)",
+    "@react-buddy/ide-toolbox",
+    "@tailwindcss/typography",
+    "@wixc3/react-board",
+    "cmdk",
+    "embla-carousel-react",
+    "input-otp",
+    "mapbox-gl",
+    "react-resizable-panels",
+    "vaul"
+  ]
+}

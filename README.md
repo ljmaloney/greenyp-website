@@ -71,3 +71,19 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+
+## Automated checks
+
+Every pull request runs these checks (`.github/workflows/pull-request-checks.yml`). To run them locally:
+
+```sh
+npm run typecheck      # TypeScript
+npm run lint           # ESLint
+npm run check:unused   # unused files and dependencies (knip)
+npm run test:e2e       # browser smoke tests (Playwright)
+```
+
+Before the first browser test run, install the browser with `npx playwright install chromium`.
+
+The browser tests build the site and replace every API, login and Square request with test data, so they never
+contact a live service. A request without test data in `e2e/fixtures.ts` fails the test.
