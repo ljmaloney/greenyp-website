@@ -1,4 +1,4 @@
-
+import type { Location } from '@/services/locationService';
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog.tsx";
@@ -13,7 +13,7 @@ import { FULL_NAME_TO_ABBREVIATION } from "@/constants/usStates.ts";
 interface AddLocationDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  onLocationAdded: (location: any) => void;
+  onLocationAdded: (location: Location) => void;
 }
 
 const AddLocationDialog = ({ isOpen, onClose, onLocationAdded }: AddLocationDialogProps) => {
@@ -132,7 +132,7 @@ const AddLocationDialog = ({ isOpen, onClose, onLocationAdded }: AddLocationDial
         }
       };
 
-      const result = await apiClient.post(`/producer/${producerId}/location`, payload);
+      const result = await apiClient.post<Location>(`/producer/${producerId}/location`, payload);
 
       toast({
         title: "Location Added",

@@ -1,13 +1,13 @@
-
+import type { APIErrorMessage } from '@/types/responseBody';
 import { API_CONFIG } from '@/config/api';
 
-interface ApiResponse<T = any> {
+interface ApiResponse<T = unknown> {
   response: T;
   status: number;
   success: boolean;
   message?: string;
   error?: string;
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
 }
 
 interface ApiClientOptions {
@@ -15,7 +15,7 @@ interface ApiClientOptions {
   headers?: Record<string, string>;
 }
 
-class ApiClient {
+export class ApiClient {
   private baseUrl: string;
   private getAccessToken?: () => Promise<string | null>;
 
@@ -144,10 +144,10 @@ class ApiClient {
       
       // Re-throw with more context
       if (error instanceof Error) {
-        throw new Error(`API request failed: ${error.message}`);
+        throw new Error(`API request failed: ${error.message}`, { cause: error });
       }
       
-      throw new Error('API request failed: Unknown error');
+      throw new Error('API request failed: Unknown error', { cause: error });
     }
   }
 
@@ -158,7 +158,7 @@ class ApiClient {
     });
   }
 
-  async post<T>(endpoint: string, data: any, options: ApiClientOptions = {}): Promise<ApiResponse<T>> {
+  async post<T>(endpoint: string, data: unknown, options: ApiClientOptions = {}): Promise<ApiResponse<T>> {
     return this.makeRequest<T>(endpoint, {
       method: 'POST',
       body: JSON.stringify(data),
@@ -166,7 +166,7 @@ class ApiClient {
     });
   }
 
-  async put<T>(endpoint: string, data: any, options: ApiClientOptions = {}): Promise<ApiResponse<T>> {
+  async put<T>(endpoint: string, data: unknown, options: ApiClientOptions = {}): Promise<ApiResponse<T>> {
     return this.makeRequest<T>(endpoint, {
       method: 'PUT',
       body: JSON.stringify(data),
@@ -174,10 +174,10 @@ class ApiClient {
     });
   }
 
-  async delete<T>(endpoint: string, data?: any, options: ApiClientOptions = {}): Promise<ApiResponse<T>> {
+  async delete<T>(endpoint: string, data?: unknown, options: ApiClientOptions = {}): Promise<ApiResponse<T>> {
     return this.makeRequest<T>(endpoint, {
       method: 'DELETE',
-      ...(data && { body: JSON.stringify(data) }),
+      ...(data ? { body: JSON.stringify(data) } : {}),
       ...options
     });
   }

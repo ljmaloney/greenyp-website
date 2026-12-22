@@ -45,7 +45,7 @@ const ProfileServicesCard = ({ profile }: ProfileServicesCardProps) => {
   const displayServices = services.slice(0, 5);
   const hasMoreServices = services.length > 5;
 
-  const formatPriceRange = (service: any) => {
+  const formatPriceRange = (service: { minServicePrice: number; maxServicePrice: number }) => {
     if (service.minServicePrice === service.maxServicePrice) {
       return `$${service.minServicePrice}`;
     }

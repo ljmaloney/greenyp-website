@@ -1,4 +1,4 @@
-
+import type { Location } from '@/services/locationService';
 import React from 'react';
 import { useLocationCache } from '@/hooks/useLocationCache.ts';
 import LocationsLoadingState from './LocationsLoadingState.tsx';
@@ -8,7 +8,7 @@ import LocationsContent from './LocationsContent.tsx';
 
 interface LocationsContainerProps {
   onAddLocation: () => void;
-  onEditLocation: (location: any) => void;
+  onEditLocation: (location: Location) => void;
 }
 
 const LocationsContainer = ({ onAddLocation, onEditLocation }: LocationsContainerProps) => {

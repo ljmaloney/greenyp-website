@@ -8,8 +8,8 @@ interface AuthorizedUser {
   credentialsId: string;
   firstName: string;
   lastName: string;
-  businessPhone: string;
-  cellPhone: string;
+  businessPhone?: string;
+  cellPhone?: string;
   emailAddress: string;
   userName: string;
 }
@@ -17,8 +17,8 @@ interface AuthorizedUser {
 interface CreateUserData {
   firstName: string;
   lastName: string;
-  businessPhone: string;
-  cellPhone: string;
+  businessPhone?: string;
+  cellPhone?: string;
   emailAddress: string;
   userName: string;
 }

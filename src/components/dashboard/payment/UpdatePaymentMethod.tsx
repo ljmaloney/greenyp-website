@@ -1,3 +1,4 @@
+import type { CardTokenData } from '@/types/payment';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -60,7 +61,7 @@ const UpdatePaymentMethod: React.FC<UpdatePaymentMethodProps> = ({
   };
 
   // Handle payment processing
-  const handlePayment = async (paymentData: any) => {
+  const handlePayment = async (paymentData: CardTokenData) => {
     setIsProcessing(true);
     setError(null);
 

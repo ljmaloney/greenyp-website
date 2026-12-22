@@ -1,4 +1,4 @@
-
+import type { APIErrorMessage } from './responseBody';
 export interface RecentClassifiedResponse {
   classifiedId: string;
   activeDate: string;
@@ -32,5 +32,5 @@ export interface ClassifiedSearchResponse {
 
 export interface ApiResponse {
   response: RecentClassifiedResponse[] | null;
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
 }

@@ -1,4 +1,4 @@
-
+import type { LocationFormData } from '@/types/location';
 import React, { useState } from 'react';
 import { Location } from '@/services/locationService.ts';
 import { useLocationCache } from '@/hooks/useLocationCache.ts';
@@ -15,7 +15,7 @@ const LocationsList = () => {
     updateLocationCache(newLocation);
   };
 
-  const handleLocationUpdated = (updatedLocation: Location) => {
+  const handleLocationUpdated = (updatedLocation: LocationFormData) => {
     updateLocationCache(updatedLocation);
     setEditingLocation(null);
   };

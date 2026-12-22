@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -14,11 +14,11 @@ interface AuthorizedUser {
   credentialsId: string;
   firstName: string;
   lastName: string;
-  businessPhone: string;
-  cellPhone: string;
+  businessPhone?: string;
+  cellPhone?: string;
   emailAddress: string;
   userName: string;
-  id: string; // Adding the missing id property
+  id?: string;
 }
 
 interface EditAuthorizedUserDialogProps {
@@ -38,9 +38,12 @@ const EditAuthorizedUserDialog = ({ isOpen, onClose, user, onUserUpdated }: Edit
   const [confirmPassword, setConfirmPassword] = useState('');
   const { toast } = useToast();
 
-  useEffect(() => {
+  // Load the form again when a different user is passed in
+  const [previousUser, setPreviousUser] = useState(user);
+  if (user !== previousUser) {
+    setPreviousUser(user);
     setFormData(user);
-  }, [user]);
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

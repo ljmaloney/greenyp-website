@@ -17,6 +17,29 @@ interface SearchResultCardProps {
   onToggleNarrative: (resultId: string) => void;
 }
 
+// Convert search result to classified format for dialog
+const getClassifiedForDialog = (result: SearchResult) => {
+  if (result.recordType !== RecordType.CLASSIFIED) return null;
+  
+  return {
+    id: result.externId,
+    title: result.title,
+    description: result.description || '',
+    email: result.emailAddress || '',
+    phone: result.phoneNumber || '',
+    contactObfuscated: false, // Search results don't have this flag
+    price: result.minPrice || 0,
+    priceUnitsType: result.priceUnitsType || 'Each',
+    category: result.categoryRef,
+    images: result.imageUrl ? [result.imageUrl] : [],
+    // Required fields for Classified interface
+    zipCode: result.postalCode || '',
+    pricingTier: '1', // Default tier since search results don't have this
+    createdAt: new Date().toISOString(),
+    expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() // 30 days from now
+  };
+};
+
 const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: SearchResultCardProps) => {
   const [showContactDialog, setShowContactDialog] = useState(false);
   const fullAddress = [
@@ -100,29 +123,6 @@ const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: Se
     }
     // Fallback: just mask the last 4 digits
     return phoneNumber.replace(/.{4}$/, 'XX##');
-  };
-
-  // Convert search result to classified format for dialog
-  const getClassifiedForDialog = () => {
-    if (result.recordType !== RecordType.CLASSIFIED) return null;
-    
-    return {
-      id: result.externId,
-      title: result.title,
-      description: result.description || '',
-      email: result.emailAddress || '',
-      phone: result.phoneNumber || '',
-      contactObfuscated: false, // Search results don't have this flag
-      price: result.minPrice || 0,
-      priceUnitsType: result.priceUnitsType || 'Each',
-      category: result.categoryRef,
-      images: result.imageUrl ? [result.imageUrl] : [],
-      // Required fields for Classified interface
-      zipCode: result.postalCode || '',
-      pricingTier: '1', // Default tier since search results don't have this
-      createdAt: new Date().toISOString(),
-      expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() // 30 days from now
-    };
   };
 
     if (result.businessIconUrl) {
@@ -298,7 +298,7 @@ const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: Se
                         <ContactSellerDialog
                             isOpen={showContactDialog}
                             onOpenChange={setShowContactDialog}
-                            classified={getClassifiedForDialog()!}
+                            classified={getClassifiedForDialog(result)!}
                         />
                     )}
                 </>
@@ -471,7 +471,7 @@ const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: Se
                         <ContactSellerDialog
                             isOpen={showContactDialog}
                             onOpenChange={setShowContactDialog}
-                            classified={getClassifiedForDialog()!}
+                            classified={getClassifiedForDialog(result)!}
                         />
                     )}
                 </>
@@ -643,7 +643,7 @@ const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: Se
                     <ContactSellerDialog
                         isOpen={showContactDialog}
                         onOpenChange={setShowContactDialog}
-                        classified={getClassifiedForDialog()}
+                        classified={getClassifiedForDialog(result)}
                     />
                 )}
             </>

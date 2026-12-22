@@ -56,51 +56,39 @@ class AuthErrorBoundary extends React.Component<
   }
 }
 
-export const AuthProvider = ({ children }: AuthProviderProps) => {
-  // Add a try-catch wrapper around the hook calls
-  try {
-    const {
-      user,
-      setUser,
-      accessToken,
-      setAccessToken,
-      isLoading,
-      setIsLoading
-    } = useAuthInitialization();
+const AuthStateProvider = ({ children }: AuthProviderProps) => {
+  const {
+    user,
+    setUser,
+    accessToken,
+    setAccessToken,
+    isLoading,
+    setIsLoading
+  } = useAuthInitialization();
 
-    const { login, logout, hasRole } = useAuthActions(
-      setIsLoading,
-      setUser,
-      setAccessToken,
-      user
-    );
+  const { login, logout, hasRole } = useAuthActions(
+    setIsLoading,
+    setUser,
+    setAccessToken,
+    user
+  );
 
-    const value: AuthContextType = {
-      user,
-      isLoading,
-      isAuthenticated: !!user,
-      accessToken,
-      login,
-      logout,
-      hasRole
-    };
+  const value: AuthContextType = {
+    user,
+    isLoading,
+    isAuthenticated: !!user,
+    accessToken,
+    login,
+    logout,
+    hasRole
+  };
 
-    return (
-      <AuthErrorBoundary>
-        <AuthContext.Provider value={value}>
-          {children}
-        </AuthContext.Provider>
-      </AuthErrorBoundary>
-    );
-  } catch (error) {
-    console.error('AuthProvider initialization error:', error);
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <h2 className="text-xl font-semibold mb-2">Authentication Error</h2>
-          <p className="text-gray-600">Please refresh the page</p>
-        </div>
-      </div>
-    );
-  }
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
+
+// The boundary wraps the state provider so it also catches errors thrown while auth is set up
+export const AuthProvider = ({ children }: AuthProviderProps) => (
+  <AuthErrorBoundary>
+    <AuthStateProvider>{children}</AuthStateProvider>
+  </AuthErrorBoundary>
+);

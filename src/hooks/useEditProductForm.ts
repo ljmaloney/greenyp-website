@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ProductResponse } from '@/services/servicesService';
 
 export interface EditProductFormData {
@@ -13,7 +13,7 @@ export interface EditProductFormData {
   discontinued: boolean;
   discontinueDate: string;
   lastOrderDate: string;
-  attributeMap: Record<string, any>;
+  attributeMap: Record<string, unknown>;
 }
 
 export const useEditProductForm = (product: ProductResponse | null) => {
@@ -31,9 +31,11 @@ export const useEditProductForm = (product: ProductResponse | null) => {
     attributeMap: {}
   });
 
-  useEffect(() => {
+  // Load the form when a different product is opened
+  const [loaded, setLoaded] = useState<ProductResponse | null>(null);
+  if (product !== loaded) {
+    setLoaded(product);
     if (product) {
-      console.log('useEditProductForm - setting form data from product:', product);
       setFormData({
         productType: product.productType || 'BAGGED_MATERIAL',
         botanicalGroup: product.botanicalGroup || '',
@@ -48,7 +50,7 @@ export const useEditProductForm = (product: ProductResponse | null) => {
         attributeMap: product.attributes || {}
       });
     }
-  }, [product]);
+  }
 
   const handleChange = (field: string, value: string | number | boolean) => {
     console.log('useEditProductForm handleChange:', field, value);

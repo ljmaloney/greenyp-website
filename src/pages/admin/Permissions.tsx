@@ -2,12 +2,18 @@
 import React from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Users, Settings, Lock } from 'lucide-react';
 
 const Permissions = () => {
-  const permissionGroups = [
+  const permissionGroups: {
+    name: string;
+    description: string;
+    userCount: number;
+    permissions: string[];
+    color: BadgeProps['variant'];
+  }[] = [
     {
       name: 'Super Admin',
       description: 'Full system access with all permissions',
@@ -63,7 +69,7 @@ const Permissions = () => {
                     <Lock className="h-5 w-5" />
                     {group.name}
                   </CardTitle>
-                  <Badge variant={group.color as any}>
+                  <Badge variant={group.color}>
                     {group.userCount} users
                   </Badge>
                 </div>

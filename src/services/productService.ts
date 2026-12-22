@@ -12,7 +12,7 @@ export interface ProductCreateRequest {
   availableQuantity: number;
   containerSize: string;
   description: string;
-  attributes: Record<string, any>;
+  attributes: Record<string, unknown>;
 }
 
 export interface ProductUpdateRequest {
@@ -27,7 +27,7 @@ export interface ProductUpdateRequest {
   discontinued: boolean;
   discontinueDate?: string;
   lastOrderDate?: string;
-  attributeMap: Record<string, any>;
+  attributeMap: Record<string, unknown>;
 }
 
 export interface ProductDiscontinueRequest {
@@ -51,7 +51,7 @@ export const fetchProducts = async (producerId: string, locationId: string): Pro
   return response as unknown as ProductsResponse;
 };
 
-export const createProduct = async (productData: ProductCreateRequest): Promise<any> => {
+export const createProduct = async (productData: ProductCreateRequest): Promise<unknown> => {
   const response = await apiClient.post('/producer/location/product', productData, { requireAuth: true });
   
   if (response.error) {
@@ -61,7 +61,7 @@ export const createProduct = async (productData: ProductCreateRequest): Promise<
   return response.response;
 };
 
-export const updateProduct = async (productData: ProductUpdateRequest): Promise<any> => {
+export const updateProduct = async (productData: ProductUpdateRequest): Promise<unknown> => {
   const response = await apiClient.put('/producer/location/product', productData, { requireAuth: true });
   
   if (response.error) {
@@ -71,11 +71,11 @@ export const updateProduct = async (productData: ProductUpdateRequest): Promise<
   return response.response;
 };
 
-export const deleteProduct = async (productId: string): Promise<any> => {
+export const deleteProduct = async (productId: string): Promise<unknown> => {
   const response = await apiClient.delete('/producer/product', { 
     requireAuth: true,
     body: JSON.stringify({ productId })
-  } as any);
+  });
   
   if (response.error) {
     throw new Error(`Failed to delete product: ${response.error}`);
@@ -84,11 +84,11 @@ export const deleteProduct = async (productId: string): Promise<any> => {
   return response.response;
 };
 
-export const discontinueProduct = async (productData: ProductDiscontinueRequest): Promise<any> => {
+export const discontinueProduct = async (productData: ProductDiscontinueRequest): Promise<unknown> => {
   const response = await apiClient.delete('/producer/location/product/discontinue', { 
     requireAuth: true,
     body: JSON.stringify(productData)
-  } as any);
+  });
   
   if (response.error) {
     throw new Error(`Failed to discontinue product: ${response.error}`);

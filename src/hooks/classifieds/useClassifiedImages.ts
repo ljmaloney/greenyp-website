@@ -20,7 +20,7 @@ export const useClassifiedImages = (classifiedId: string, enabled: boolean = tru
         console.log('📸 Images response:', response);
         
         if (response.response && Array.isArray(response.response)) {
-          return response.response.map((img: any) => ({
+          return response.response.map((img: { url?: string; imageUrl?: string; description?: string; altText?: string }) => ({
             url: img.url || img.imageUrl,
             description: img.description || img.altText
           }));

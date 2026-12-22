@@ -1,4 +1,4 @@
-
+import type { ApiClient } from '@/utils/apiClient';
 import { getApiUrl } from '@/config/api';
 
 interface UpgradeSubscriptionRequest {
@@ -16,9 +16,9 @@ interface UpgradeSubscriptionRequest {
 }
 
 // Create a function that accepts an API client for dependency injection
-export const createUpgradeService = (apiClient: any) => ({
+export const createUpgradeService = (apiClient: ApiClient) => ({
   async upgradeSubscription(data: UpgradeSubscriptionRequest): Promise<void> {
-    return apiClient.put('/account', data, { requireAuth: true });
+    await apiClient.put('/account', data, { requireAuth: true });
   }
 });
 

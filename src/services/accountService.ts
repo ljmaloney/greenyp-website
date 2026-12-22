@@ -1,3 +1,4 @@
+import type { ApiClient } from '@/utils/apiClient';
 import { getApiUrl } from '@/config/api';
 
 export interface Subscription {
@@ -108,13 +109,13 @@ export interface AccountDataResponse {
 }
 
 // Create a function that accepts an API client for dependency injection
-export const createAccountService = (apiClient: any) => ({
+export const createAccountService = (apiClient: ApiClient) => ({
   async fetchAccountData(externalUserRef: string): Promise<AccountDataResponse> {
     console.log('🔍 Fetching account data for external user ref:', externalUserRef);
     console.log('🌐 Using API client with base URL:', apiClient.getBaseUrl?.() || 'No base URL method');
     
     // Use the external user reference endpoint which returns all the data we need
-    const response = await apiClient.get(`/account/user/${externalUserRef}`, { requireAuth: true });
+    const response = await apiClient.get<AccountDataResponse>(`/account/user/${externalUserRef}`, { requireAuth: true });
     
     console.log('📦 Account API response:', response);
     

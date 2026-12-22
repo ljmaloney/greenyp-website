@@ -27,7 +27,7 @@ export interface ServiceDiscontinueRequest {
   discontinueDate: string;
 }
 
-export const createService = async (apiClient: ApiClient, serviceData: ServiceCreateRequest): Promise<any> => {
+export const createService = async (apiClient: ApiClient, serviceData: ServiceCreateRequest): Promise<unknown> => {
   const response = await apiClient.post('/producer/location/service', serviceData, { requireAuth: true });
   
   if (response.error) {
@@ -37,7 +37,7 @@ export const createService = async (apiClient: ApiClient, serviceData: ServiceCr
   return response.response;
 };
 
-export const updateService = async (apiClient: ApiClient, serviceData: ServiceUpdateRequest): Promise<any> => {
+export const updateService = async (apiClient: ApiClient, serviceData: ServiceUpdateRequest): Promise<unknown> => {
   const response = await apiClient.put('/producer/location/service', serviceData, { requireAuth: true });
   
   if (response.error) {
@@ -47,11 +47,11 @@ export const updateService = async (apiClient: ApiClient, serviceData: ServiceUp
   return response.response;
 };
 
-export const deleteService = async (apiClient: ApiClient, serviceId: string): Promise<any> => {
+export const deleteService = async (apiClient: ApiClient, serviceId: string): Promise<unknown> => {
   const response = await apiClient.delete('/producer/service', { 
     requireAuth: true,
     body: JSON.stringify({ serviceId })
-  } as any);
+  });
   
   if (response.error) {
     throw new Error(`Failed to delete service: ${response.error}`);
@@ -60,7 +60,7 @@ export const deleteService = async (apiClient: ApiClient, serviceId: string): Pr
   return response.response;
 };
 
-export const discontinueService = async (apiClient: ApiClient, serviceData: ServiceDiscontinueRequest): Promise<any> => {
+export const discontinueService = async (apiClient: ApiClient, serviceData: ServiceDiscontinueRequest): Promise<unknown> => {
   const response = await apiClient.delete('/producer/location/service/discontinue', serviceData, { 
     requireAuth: true
   });

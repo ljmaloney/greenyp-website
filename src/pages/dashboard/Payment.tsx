@@ -20,14 +20,6 @@ const Payment = () => {
   // Fetch payment method data
   const { data: paymentMethod, isLoading: paymentLoading, error: paymentError } = usePaymentMethod(producerId || '');
 
-  // Set initial disabled state based on whether payment method exists (2XX response means disabled initially)
-  React.useEffect(() => {
-    if (!paymentLoading && !paymentError && paymentMethod) {
-      // Payment method exists (2XX response), so card should be disabled initially
-      setUpdatePaymentMethodEnabled(false);
-    }
-  }, [paymentMethod, paymentLoading, paymentError]);
-
   // Map PaymentMethod data to BillingInfo structure for pre-population (memoized to prevent infinite loops)
   const initialBillingInfo = React.useMemo(() => {
     if (!paymentMethod) return undefined;

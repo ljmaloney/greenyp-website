@@ -4,7 +4,7 @@ export const cleanNarrative = (text: string | null | undefined): string => {
     return text
         .replace(/"/g, '') // Remove all double quotes
         .replace(/[\n\r\t]/g, ' ') // Replace newlines and tabs with spaces
-        .replace(/[\u0000-\u001F]/g, '') // Remove control characters
+        .split('').filter(c => c >= ' ').join('') // Remove control characters
         .replace(/\s+/g, ' ') // Multiple spaces to single space
         .trim();
 };

@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ServiceResponse } from '@/services/servicesService';
 
 export interface EditServiceFormData {
@@ -21,7 +21,10 @@ export const useEditServiceForm = (service: ServiceResponse | null) => {
     serviceTerms: ''
   });
 
-  useEffect(() => {
+  // Load the form when a different service is opened
+  const [loaded, setLoaded] = useState<ServiceResponse | null>(null);
+  if (service !== loaded) {
+    setLoaded(service);
     if (service) {
       setFormData({
         minServicePrice: service.minServicePrice || 0,
@@ -32,7 +35,7 @@ export const useEditServiceForm = (service: ServiceResponse | null) => {
         serviceTerms: service.serviceTerms || ''
       });
     }
-  }, [service]);
+  }
 
   const handleChange = (field: string, value: string | number) => {
     setFormData(prev => ({

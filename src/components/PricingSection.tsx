@@ -1,3 +1,4 @@
+import type { SubscriptionWithFormatting } from '@/types/subscription';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSubscriptions } from '../hooks/useSubscriptions';
@@ -24,9 +25,9 @@ const PricingSection = () => {
     navigate(`/subscribers/signup?plan=${subscriptionId}&billing=${billingPeriod}`);
   };
 
-  const getPriceDisplay = (subscription: any) => getDisplayPrice(subscription, billingPeriod);
-  const getPeriodDisplay = (subscription: any) => getDisplayPeriod(subscription, billingPeriod);
-  const getSavingsDisplay = (subscription: any) => getSavingsText(subscription, billingPeriod);
+  const getPriceDisplay = (subscription: SubscriptionWithFormatting) => getDisplayPrice(subscription, billingPeriod);
+  const getPeriodDisplay = (subscription: SubscriptionWithFormatting) => getDisplayPeriod(subscription, billingPeriod);
+  const getSavingsDisplay = (subscription: SubscriptionWithFormatting) => getSavingsText(subscription, billingPeriod);
 
   if (isLoading) {
     return (

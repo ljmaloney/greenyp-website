@@ -1,3 +1,4 @@
+import type { Contact, PrimaryLocation, Producer } from '@/services/accountService';
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import SubscribersHeader from '@/components/SubscribersHeader';
@@ -34,9 +35,9 @@ const SignUpConfirmation = () => {
   
   // State for account data
   const [isLoading, setIsLoading] = useState(true);
-  const [producer, setProducer] = useState<any>(null);
-  const [primaryLocation, setPrimaryLocation] = useState<any>(null);
-  const [contacts, setContacts] = useState<any[]>([]);
+  const [producer, setProducer] = useState<Producer | null>(null);
+  const [primaryLocation, setPrimaryLocation] = useState<PrimaryLocation | null>(null);
+  const [contacts, setContacts] = useState<Contact[]>([]);
   
   // Fetch subscriptions and line of business data
   const { data: subscriptions } = useSubscriptions();
@@ -47,7 +48,7 @@ const SignUpConfirmation = () => {
 
   // Find line of business name
   const lineOfBusinessName = lineOfBusinessData?.find(
-    (lob: any) => lob.lineOfBusinessId === producer?.lineOfBusinessId
+    lob => lob.lineOfBusinessId === producer?.lineOfBusinessId
   )?.lineOfBusinessName || 'Unknown';
   
   // Get the admin contact
@@ -108,7 +109,7 @@ const SignUpConfirmation = () => {
     };
     
     fetchProducerData();
-  }, [accountId, toast]);
+  }, [accountId, referenceId, toast]);
   
   // Get subscription price directly from API response
   const getSubscriptionPrice = () => {

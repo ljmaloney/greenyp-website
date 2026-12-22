@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useInvoiceHistory } from '@/hooks/useInvoiceHistory';
 import InvoiceDateRangeSelector from '@/components/dashboard/payment/InvoiceDateRangeSelector.tsx';
 import InvoiceHistoryTable from '@/components/dashboard/payment/InvoiceHistoryTable.tsx';
@@ -19,44 +19,21 @@ const InvoiceList = ({
   autoSearch = true,
   defaultDateRangeMonths = 12
 }: InvoiceListProps) => {
-  // Date range state
-  const [startDate, setStartDate] = useState<Date | undefined>(initialStartDate);
-  const [endDate, setEndDate] = useState<Date | undefined>(initialEndDate);
+  // Default to the last `defaultDateRangeMonths` months when no dates are given
+  const [startDate, setStartDate] = useState<Date | undefined>(() => {
+    if (initialStartDate) return initialStartDate;
+    const start = new Date();
+    start.setMonth(start.getMonth() - defaultDateRangeMonths);
+    return start;
+  });
+  const [endDate, setEndDate] = useState<Date | undefined>(() => initialEndDate || new Date());
   const [searchDates, setSearchDates] = useState<{
     startDate: string;
     endDate: string;
-  } | null>(null);
-
-  // Initialize dates and search behavior
-  useEffect(() => {
-    // Only set default dates if they weren't provided as props
-    if (!initialStartDate || !initialEndDate) {
-      const end = new Date();
-      const start = new Date();
-      start.setMonth(start.getMonth() - defaultDateRangeMonths);
-      
-      if (!initialStartDate) {
-        setStartDate(start);
-      }
-      if (!initialEndDate) {
-        setEndDate(end);
-      }
-      
-      // Auto-trigger search only if autoSearch is enabled
-      if (autoSearch) {
-        setSearchDates({
-          startDate: (initialStartDate || start).toISOString().split('T')[0],
-          endDate: (initialEndDate || end).toISOString().split('T')[0]
-        });
-      }
-    } else if (autoSearch) {
-      // If both dates are provided and autoSearch is enabled, trigger search immediately
-      setSearchDates({
-        startDate: initialStartDate.toISOString().split('T')[0],
-        endDate: initialEndDate.toISOString().split('T')[0]
-      });
-    }
-  }, [initialStartDate, initialEndDate, autoSearch, defaultDateRangeMonths]);
+  } | null>(autoSearch && startDate && endDate ? {
+    startDate: startDate.toISOString().split('T')[0],
+    endDate: endDate.toISOString().split('T')[0]
+  } : null);
 
   // Fetch invoice history
   const { data: invoices = [], isLoading, error } = useInvoiceHistory({

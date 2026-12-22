@@ -1,4 +1,4 @@
-
+import type { LocationFormData } from '@/types/location';
 import React from 'react';
 import { Location } from '@/services/locationService.ts';
 import AddLocationDialog from './AddLocationDialog.tsx';
@@ -10,7 +10,7 @@ interface LocationsDialogManagerProps {
   onCloseAddDialog: () => void;
   onCloseEditDialog: () => void;
   onLocationAdded: (newLocation: Location) => void;
-  onLocationUpdated: (updatedLocation: any) => void;
+  onLocationUpdated: (updatedLocation: LocationFormData) => void;
 }
 
 const LocationsDialogManager = ({

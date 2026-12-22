@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -36,16 +36,9 @@ const PaymentInformationCard = ({
   copyFromAdData,
   showCopyButton = true
 }: PaymentInformationCardProps) => {
-  const [billingInfo, setBillingInfo] = useState<BillingInformation>(initialBillingInfo);
-
-  // Update internal state when initial values change
-  useEffect(() => {
-    setBillingInfo(initialBillingInfo);
-  }, [initialBillingInfo]);
-
-  useEffect(() => {
-    onBillingInfoChange(billingInfo, emailValidationToken);
-  }, [billingInfo, emailValidationToken, onBillingInfoChange]);
+  // The parent owns the values; keeping a second copy here made the two overwrite each other endlessly
+  const billingInfo = initialBillingInfo;
+  const setBillingInfo = (updated: BillingInformation) => onBillingInfoChange(updated, emailValidationToken);
 
   const handleFieldChange = (field: keyof BillingInformation, value: string) => {
     let processedValue = value;
@@ -67,7 +60,7 @@ const PaymentInformationCard = ({
       }
     }
     
-    setBillingInfo(prev => ({ ...prev, [field]: processedValue }));
+    setBillingInfo({ ...billingInfo, [field]: processedValue });
   };
 
   const handleCopyFromAd = () => {

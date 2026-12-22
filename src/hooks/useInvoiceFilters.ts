@@ -40,7 +40,7 @@ export const useInvoiceFilters = (invoices: Invoice[]) => {
     // Apply date range filter
     if (dateRange !== 'all') {
       const now = new Date();
-      let filterStartDate = new Date();
+      const filterStartDate = new Date();
 
       if (dateRange === 'custom' && startDate && endDate) {
         // Use custom date range

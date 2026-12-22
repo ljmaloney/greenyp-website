@@ -1,4 +1,4 @@
-
+import type { APIErrorMessage } from './responseBody';
 export interface ClassifiedCategory {
   categoryId: string;
   active: boolean;
@@ -10,5 +10,5 @@ export interface ClassifiedCategory {
 
 export interface ClassifiedCategoriesResponse {
   response: ClassifiedCategory[];
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
 }

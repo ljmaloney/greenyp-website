@@ -1,4 +1,4 @@
-
+import type { APIErrorMessage } from './responseBody';
 export interface PaymentMethod {
   id?: string;
   producerId: string;
@@ -38,5 +38,11 @@ export interface PaymentMethod {
 
 export interface PaymentMethodResponse {
   response: PaymentMethod | null;
-  errorMessageApi: any | null;
+  errorMessageApi: APIErrorMessage | null;
+}
+
+/** What the Square card form returns once a card has been tokenized. */
+export interface CardTokenData {
+  token: string;
+  verificationToken?: string;
 }

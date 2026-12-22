@@ -13,7 +13,7 @@ const PricingSectionSubscribe = () => {
 
   const handlePlanSelect = (subscriptionId: string) => {
     if (subscriptionId.includes('premium')) {
-      window.location.href = "mailto:sales@greenyp.com?subject=Premium Plan Inquiry";
+      window.location.assign("mailto:sales@greenyp.com?subject=Premium Plan Inquiry");
       return;
     }
     

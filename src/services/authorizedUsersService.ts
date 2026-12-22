@@ -1,4 +1,5 @@
-
+import type { APIErrorMessage } from '@/types/responseBody';
+import type { ApiClient } from '@/utils/apiClient';
 import { getApiUrl } from '@/config/api';
 
 export interface AuthorizedUserResponse {
@@ -19,16 +20,16 @@ export interface AuthorizedUserResponse {
 
 export interface AuthorizedUsersApiResponse {
   response: AuthorizedUserResponse[];
-  errorMessageApi: string | null;
+  errorMessageApi: APIErrorMessage | null;
 }
 
 // Create a function that accepts an API client for dependency injection
-export const createAuthorizedUsersService = (apiClient: any) => ({
+export const createAuthorizedUsersService = (apiClient: ApiClient) => ({
   async fetchAuthorizedUsers(producerId: string): Promise<AuthorizedUserResponse[]> {
     const data: AuthorizedUsersApiResponse = await apiClient.get(`/producer/${producerId}/search/users`, { requireAuth: true });
     
     if (data.errorMessageApi) {
-      throw new Error(data.errorMessageApi);
+      throw new Error(data.errorMessageApi.displayMessage);
     }
     
     return data.response || [];
@@ -47,7 +48,7 @@ export const fetchAuthorizedUsers = async (producerId: string): Promise<Authoriz
   const data: AuthorizedUsersApiResponse = await response.json();
   
   if (data.errorMessageApi) {
-    throw new Error(data.errorMessageApi);
+    throw new Error(data.errorMessageApi.displayMessage);
   }
   
   return data.response || [];

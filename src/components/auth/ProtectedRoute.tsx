@@ -55,7 +55,7 @@ const ProtectedRoute = ({
       userEmail: user?.email
     });
     
-    let hasRequiredRole = false;
+    let hasRequiredRole: boolean;
     
     if (requiredRole === 'Dashboard-Access') {
       // Allow both subscriber and admin roles for dashboard access

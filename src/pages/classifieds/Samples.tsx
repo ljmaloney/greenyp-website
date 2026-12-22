@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import ClassifiedsHeader from '@/components/ClassifiedsHeader';
 import ClassifiedsFooter from '@/components/classifieds/ClassifiedsFooter';
 import PrototypeAdCard from '@/components/classifieds/PrototypeAdCard';
@@ -13,28 +13,13 @@ import { useAdPackages } from '@/hooks/classifieds/useAdPackages';
 const Samples = () => {
   const navigate = useNavigate();
   const { data: adPackagesData, isLoading } = useAdPackages();
-  const [selectedTierId, setSelectedTierId] = useState<string>('');
+  const [chosenTierId, setSelectedTierId] = useState<string>('');
 
-  console.log('Samples component:', { adPackagesData, selectedTierId, isLoading });
-
-  // Set default tier based on defaultPackage property
-  useEffect(() => {
-    if (adPackagesData?.response && !selectedTierId) {
-      console.log('Available packages:', adPackagesData.response);
-      const defaultPackage = adPackagesData.response.find(pkg => pkg.defaultPackage && pkg.active);
-      if (defaultPackage) {
-        console.log('Found default package:', defaultPackage);
-        setSelectedTierId(defaultPackage.adTypeId);
-      } else {
-        // Fallback to first active package if no default is found
-        const firstActivePackage = adPackagesData.response.find(pkg => pkg.active);
-        if (firstActivePackage) {
-          console.log('Using first active package as fallback:', firstActivePackage);
-          setSelectedTierId(firstActivePackage.adTypeId);
-        }
-      }
-    }
-  }, [adPackagesData, selectedTierId]);
+  // Until a tier is chosen, use the default package, or the first active one
+  const availablePackages = adPackagesData?.response?.filter(pkg => pkg.active) || [];
+  const selectedTierId = chosenTierId
+    || (availablePackages.find(pkg => pkg.defaultPackage) || availablePackages[0])?.adTypeId
+    || '';
 
   // Map ad package names to prototype ads
   const getPrototypeAdByPackageName = (packageName: string): Classified => {

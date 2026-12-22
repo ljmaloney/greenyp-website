@@ -1,9 +1,10 @@
+import type { CardTokenData } from '@/types/payment';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApiClient } from '@/hooks/useApiClient';
 import { useToast } from '@/hooks/use-toast';
 import { validatePaymentFields } from '@/utils/paymentValidation';
-import { processReactSquarePayment } from '@/utils/reactSquarePaymentProcessor';
+import { processReactSquarePayment, type ProcessPaymentResult } from '@/utils/reactSquarePaymentProcessor';
 import ReactSquareCard from '@/components/payment/ReactSquareCard';
 
 interface ReactSquareSubscriptionCardProps {
@@ -22,7 +23,7 @@ interface ReactSquareSubscriptionCardProps {
   emailValidationToken: string;
   producerId: string;
   paymentType?: 'SUBSCRIPTION' | 'CLASSIFIED' | 'PAYMENT_UPDATE';
-  onPaymentProcessed?: (result: any) => void;
+  onPaymentProcessed?: (result: ProcessPaymentResult) => void;
 }
 
 const ReactSquareSubscriptionCard: React.FC<ReactSquareSubscriptionCardProps> = ({ 
@@ -40,7 +41,7 @@ const ReactSquareSubscriptionCard: React.FC<ReactSquareSubscriptionCardProps> = 
   const apiClient = useApiClient();
   const { toast } = useToast();
 
-  const handlePaymentSuccess = async (tokenData: any) => {
+  const handlePaymentSuccess = async (tokenData: CardTokenData) => {
     // Payment success handler
     // Validate all required fields before proceeding
     const validationError = validatePaymentFields(billingContact, billingAddress);

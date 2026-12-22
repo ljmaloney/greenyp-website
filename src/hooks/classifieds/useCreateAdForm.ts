@@ -1,11 +1,11 @@
 
 import { useState } from 'react';
-import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAdPackages } from '@/hooks/classifieds/useAdPackages';
 import { useClassifiedCategories } from '@/hooks/classifieds/useClassifiedCategories';
 import { useApiClient } from '@/hooks/useApiClient';
 import { useToast } from '@/hooks/use-toast';
+import { AdPackage } from '@/types/adPackages';
 import { ClassifiedCreationApiResponse } from '@/types/classifiedCreation';
 import { FULL_NAME_TO_ABBREVIATION } from '@/constants/usStates';
 
@@ -27,10 +27,22 @@ interface FormData {
 }
 
 // Helper function for conditional logging
-const debugLog = (message: string, ...args: any[]) => {
+const debugLog = (message: string, ...args: unknown[]) => {
   if (import.meta.env.DEV) {
     console.log(message, ...args);
   }
+};
+
+const findInitialPackage = (packages: AdPackage[], preSelectedPackage?: string): AdPackage | undefined => {
+  const active = packages.filter(pkg => pkg.active);
+  return (
+    (preSelectedPackage && (
+      active.find(pkg => pkg.adTypeId === preSelectedPackage) ||
+      active.find(pkg => pkg.adTypeName.toLowerCase() === preSelectedPackage.toLowerCase())
+    )) ||
+    active.find(pkg => pkg.defaultPackage) ||
+    active[0]
+  );
 };
 
 export const useCreateAdForm = () => {
@@ -60,53 +72,13 @@ export const useCreateAdForm = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Set adType based on preSelectedPackage from navigation state or default
-  React.useEffect(() => {
-    if (adPackagesData?.response && adPackagesData.response.length > 0 && !formData.adType) {
-      // Check if there's a pre-selected package from navigation state
-      const preSelectedPackage = location.state?.preSelectedPackage;
-      
-      debugLog('🎯 FORM INIT - Ad packages available:', adPackagesData.response.map(pkg => ({
-        id: pkg.adTypeId,
-        name: pkg.adTypeName
-      })));
-      debugLog('🎯 FORM INIT - Pre-selected package from navigation:', preSelectedPackage);
-      
-      if (preSelectedPackage) {
-        // Look for exact match first (UUID)
-        let selectedPackage = adPackagesData.response.find(pkg => pkg.adTypeId === preSelectedPackage && pkg.active);
-        
-        // If no exact match, try to find by name (fallback for old logic)
-        if (!selectedPackage) {
-          selectedPackage = adPackagesData.response.find(pkg => 
-            pkg.adTypeName.toLowerCase() === preSelectedPackage.toLowerCase() && pkg.active
-          );
-        }
-        
-        if (selectedPackage) {
-          debugLog('🎯 FORM INIT - Found matching package:', selectedPackage.adTypeId, selectedPackage.adTypeName);
-          setFormData(prev => ({ ...prev, adType: selectedPackage.adTypeId }));
-          return;
-        } else {
-          debugLog('🎯 FORM INIT - No matching package found for:', preSelectedPackage);
-        }
-      }
-
-      // Fallback to default package
-      const defaultPackage = adPackagesData.response.find(pkg => pkg.defaultPackage && pkg.active);
-      if (defaultPackage) {
-        debugLog('🎯 FORM INIT - Using default package:', defaultPackage.adTypeId, defaultPackage.adTypeName);
-        setFormData(prev => ({ ...prev, adType: defaultPackage.adTypeId }));
-      } else {
-        // Fallback to first active package if no default is found
-        const firstActivePackage = adPackagesData.response.find(pkg => pkg.active);
-        if (firstActivePackage) {
-          debugLog('🎯 FORM INIT - Using first active package:', firstActivePackage.adTypeId, firstActivePackage.adTypeName);
-          setFormData(prev => ({ ...prev, adType: firstActivePackage.adTypeId }));
-        }
-      }
+  // Select the package chosen on the previous page, or the default one, once packages have loaded
+  if (adPackagesData?.response && !formData.adType) {
+    const initialPackage = findInitialPackage(adPackagesData.response, location.state?.preSelectedPackage);
+    if (initialPackage) {
+      setFormData({ ...formData, adType: initialPackage.adTypeId });
     }
-  }, [adPackagesData, formData.adType, location.state]);
+  }
 
   const adPackages = adPackagesData?.response?.filter(pkg => pkg.active) || [];
   const categories = categoriesData?.response?.filter(cat => cat.active) || [];

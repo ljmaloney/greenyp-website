@@ -3,11 +3,11 @@ import React from 'react';
 import { Input } from "@/components/ui/input";
 
 interface AuthorizedUser {
-  id: string;
+  id?: string;
   firstName: string;
   lastName: string;
-  businessPhone: string;
-  cellPhone: string;
+  businessPhone?: string;
+  cellPhone?: string;
   emailAddress: string;
   userName: string;
 }

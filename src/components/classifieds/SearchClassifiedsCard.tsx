@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -21,30 +21,20 @@ const SearchClassifiedsCard = ({ onSearch, initialFilters = {} }: SearchClassifi
   const { data: categoriesData, isLoading: categoriesLoading } = useClassifiedCategories();
   const categories = categoriesData?.response?.filter(cat => cat.active).sort((a, b) => a.name.localeCompare(b.name)) || [];
 
-  // Debug categories and selection
-  useEffect(() => {
-    if (categories.length > 0) {
-      console.log('📋 Available categories:', categories);
-      console.log('🎯 Current selectedCategory:', selectedCategory);
-      const matchingCategory = categories.find(cat => cat.categoryId === selectedCategory);
-      console.log('✅ Found matching category:', matchingCategory);
-    }
-  }, [categories, selectedCategory]);
-
-  // Sync local state with initialFilters when they change (e.g., navigating to a category page)
-  useEffect(() => {
-    console.log('🔄 SearchClassifiedsCard - initialFilters changed:', initialFilters);
-    console.log('🔄 Setting selectedCategory to:', initialFilters.selectedCategory);
+  // Sync the form when the filters passed in change (e.g., navigating to a category page)
+  const [previousFilters, setPreviousFilters] = useState(initialFilters);
+  if (
+    initialFilters.zipCode !== previousFilters.zipCode ||
+    initialFilters.maxMiles !== previousFilters.maxMiles ||
+    initialFilters.selectedCategory !== previousFilters.selectedCategory ||
+    initialFilters.keyword !== previousFilters.keyword
+  ) {
+    setPreviousFilters(initialFilters);
     setZipCode(initialFilters.zipCode || '');
     setMaxMiles(initialFilters.maxMiles?.toString() || '');
     setSelectedCategory(initialFilters.selectedCategory || '');
     setKeywords(initialFilters.keyword || '');
-  }, [
-    initialFilters.zipCode, 
-    initialFilters.maxMiles, 
-    initialFilters.selectedCategory, 
-    initialFilters.keyword
-  ]);
+  }
 
   const maxMilesOptions = [
     { value: '10', label: '10 miles' },
