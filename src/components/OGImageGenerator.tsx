@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import MDEditor from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
+import MarkdownEditor from '@/components/ui/markdown-editor';
 import { Download, Image, Key, Loader2 } from 'lucide-react';
 import { RunwareService, GeneratedImage } from '@/services/runwareService';
 import { toast } from 'sonner';
@@ -123,14 +122,11 @@ const OGImageGenerator = () => {
           <div className="space-y-4">
             <div>
               <Label htmlFor="prompt">Custom Prompt (optional)</Label>
-              <MDEditor
+              <MarkdownEditor
                 value={customPrompt}
                 onChange={(val) => setCustomPrompt(val || '')}
-                data-color-mode="light"
                 height={120}
                 preview="edit"
-                hideToolbar={false}
-                visibleDragbar={false}
               />
               <p className="text-sm text-gray-500 mt-1">
                 Leave empty to use the default GreenPages-optimized prompt

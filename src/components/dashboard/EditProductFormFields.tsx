@@ -4,7 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EditProductFormData } from '@/hooks/useEditProductForm';
-import MDEditor from "@uiw/react-md-editor";
+import MarkdownEditor from '@/components/ui/markdown-editor';
 
 interface EditProductFormFieldsProps {
   formData: EditProductFormData;
@@ -62,14 +62,11 @@ const EditProductFormFields = ({ formData, onFieldChange }: EditProductFormField
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Description *
         </label>
-          <MDEditor
+          <MarkdownEditor
               value={formData.description}
               onChange={(val) => onFieldChange('description', val || '')}
-              data-color-mode="light"
               height={120}
               preview="edit"
-              hideToolbar={false}
-              visibleDragbar={false}
           />
         {/*<Textarea*/}
         {/*  value={formData.description}*/}

@@ -3,8 +3,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import MDEditor from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
+import MarkdownEditor from '@/components/ui/markdown-editor';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface Category {
@@ -102,14 +101,10 @@ const AdDetailsFormCard = ({ formData, categories, onFieldChange }: AdDetailsFor
 
         <div>
           <Label htmlFor="description">Description *</Label>
-          <MDEditor
+          <MarkdownEditor
             value={formData.description}
             onChange={(val) => onFieldChange('description', val || '')}
-            data-color-mode="light"
             height={300}
-            preview="preview"
-            hideToolbar={false}
-            visibleDragbar={false}
           />
         </div>
       </CardContent>

@@ -2,11 +2,9 @@
 import React from 'react';
 import { Control } from 'react-hook-form';
 import { Input } from "@/components/ui/input";
-import MDEditor from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
+import MarkdownEditor from '@/components/ui/markdown-editor';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { mdEditorStyles } from "@/services/mdEditorStyles";
 
 interface ContactFormData {
   requestType: string;
@@ -132,17 +130,12 @@ export const MessageField = ({ control }: ContactFormFieldsProps) => (
     name="message"
     render={({ field }) => (
         <FormItem>
-            <style>{mdEditorStyles}</style>
         <FormLabel className="text-left block">Message *</FormLabel>
         <FormControl>
-          <MDEditor
+          <MarkdownEditor
             value={field.value}
             onChange={(val) => field.onChange(val || '')}
-            data-color-mode="light"
             height={200}
-            preview="preview"
-            hideToolbar={false}
-            visibleDragbar={false}
           />
         </FormControl>
         <FormMessage />

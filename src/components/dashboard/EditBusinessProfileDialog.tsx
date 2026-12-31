@@ -1,13 +1,11 @@
 
 import React, { useState } from 'react';
-import MDEditor from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
+import MarkdownEditor from '@/components/ui/markdown-editor';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useApiClient } from "@/hooks/useApiClient";
-import { mdEditorStyles } from "@/services/mdEditorStyles";
 
 interface ProducerData {
   producerId: string;
@@ -222,7 +220,6 @@ const EditBusinessProfileDialog = ({ isOpen, onClose, producer, lineOfBusinessOp
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl">
-        <style>{mdEditorStyles}</style>
         <DialogHeader>
           <DialogTitle>Edit Business Profile</DialogTitle>
         </DialogHeader>
@@ -295,18 +292,12 @@ const EditBusinessProfileDialog = ({ isOpen, onClose, producer, lineOfBusinessOp
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Business Narrative
             </label>
-            <div className="focus-within:ring-2 focus-within:ring-greenyp-600 focus-within:border-greenyp-600 rounded-md">
-              <MDEditor
-                  value={htmlToMarkdown(formData.narrative)}
-                  onChange={(val) => handleChange('narrative', val || '')}
-                  data-color-mode="light"
-                  className="w-full border border-gray-300 rounded-md"
-                  height={300}
-                  preview="preview"
-                  hideToolbar={false}
-                  visibleDragbar={false}
-              />
-            </div>
+            <MarkdownEditor
+                value={htmlToMarkdown(formData.narrative)}
+                onChange={(val) => handleChange('narrative', val || '')}
+                height={300}
+                preview="preview"
+            />
           </div>
           
           <div className="flex justify-end space-x-2 pt-4">

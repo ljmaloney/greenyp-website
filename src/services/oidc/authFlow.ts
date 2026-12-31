@@ -4,7 +4,7 @@ import { OIDCUserManager } from './userManager';
 import { getDiscoveryUrls } from './config';
 
 export class OIDCAuthFlow {
-  constructor(private userManager: OIDCUserManager) {}
+  constructor(private readonly userManager: OIDCUserManager) {}
 
   async login(): Promise<void> {
     try {

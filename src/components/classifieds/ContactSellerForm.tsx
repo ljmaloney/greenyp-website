@@ -2,11 +2,11 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import MDEditor, {commands} from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
+import { commands } from '@uiw/react-md-editor';
+import MarkdownEditor from '@/components/ui/markdown-editor';
 import { Label } from '@/components/ui/label';
 import { Mail, Loader2, CheckCircle } from 'lucide-react';
-import {htmlToMarkdown, mdEditorStyles} from "@/services/mdEditorStyles.ts";
+import { htmlToMarkdown } from "@/services/mdEditorStyles.ts";
 
 interface ContactFormData {
   name: string;
@@ -99,29 +99,18 @@ const ContactSellerForm = ({
       </div>
 
       <div>
-          <style>{mdEditorStyles}</style>
           <Label htmlFor="message">Message *</Label>
-          <div className="editor-wrapper focus-within:ring-2 focus-within:ring-greenyp-600 focus-within:border-greenyp-600 rounded-md">
-        <MDEditor
-          value={htmlToMarkdown(formData.message)}
-          onChange={(val) => onFormDataChange({ ...formData, message: val || '' })}
-          data-color-mode="light"
-          height={200}
-          preview="preview"
-          commands={[
-              commands.bold,
-              commands.italic,
-              commands.strikethrough,
-              commands.link
-          ]}
-          hideToolbar={false}
-          className="w-full border border-gray-300 rounded-md"
-          visibleDragbar={false}
-          style={{
-              borderRadius: 12, padding: 8, fontFamily: "Inter, sans-serif", overflow: "hidden",
-          }}
-        />
-          </div>
+          <MarkdownEditor
+            value={htmlToMarkdown(formData.message)}
+            onChange={(val) => onFormDataChange({ ...formData, message: val || '' })}
+            height={200}
+            commands={[
+                commands.bold,
+                commands.italic,
+                commands.strikethrough,
+                commands.link
+            ]}
+          />
       </div>
 
       {errors.submit && (
