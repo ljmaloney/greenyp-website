@@ -41,7 +41,7 @@ const SubscriberChart = () => {
             <YAxis />
             <ChartTooltip 
               content={<ChartTooltipContent />}
-              labelFormatter={(value) => new Date(value).toLocaleDateString('en-US', { 
+              labelFormatter={(value) => new Date(String(value)).toLocaleDateString('en-US', { 
                 month: 'long', 
                 day: 'numeric',
                 year: 'numeric'

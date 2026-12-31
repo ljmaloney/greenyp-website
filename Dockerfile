@@ -1,4 +1,4 @@
-FROM node:25.9.0-alpine3.22 AS dev
+FROM node:26.15.1-alpine AS dev
 
 # Install nginx
 RUN apk add --no-cache nginx
@@ -8,8 +8,8 @@ WORKDIR /app
 
 COPY package.json package-lock.json .npmrc ./
 
-# 3. Install dependencies and pnpm globally
-RUN npm ci; npm install -g pnpm
+# Install the project package manager and dependencies
+RUN npm install -g npm@12.2.3 && npm ci && npm install -g pnpm
 
 # 4. Copy rest of app, including .env for dev
 COPY . .
