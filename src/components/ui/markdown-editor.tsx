@@ -8,7 +8,7 @@ export type MarkdownEditorProps = MDEditorProps;
 
 const MarkdownEditor = ({ className, style, ...props }: MarkdownEditorProps) => (
   <div
-    className="editor-wrapper w-full focus-within:ring-2 focus-within:ring-greenyp-600 focus-within:border-greenyp-600 rounded-md"
+    className="editor-wrapper w-full rounded-[12px] focus-within:ring-2 focus-within:ring-greenyp-600 focus-within:ring-offset-0 [&:focus-within_.w-md-editor]:border-greenyp-600"
     data-color-mode="light"
   >
     <style>{mdEditorStyles}</style>
