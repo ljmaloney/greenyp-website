@@ -1,5 +1,5 @@
 
-import { ProducerProfile, ProfileData, LocationHours } from '@/types/profile';
+import { ProducerProfile, ProfileData, LocationHours } from '@/types/producerProfile';
 
 export const createMockLocationHours = (producerId: string, locationId: string): LocationHours[] => {
   return [

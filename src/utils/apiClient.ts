@@ -59,19 +59,7 @@ export class ApiClient {
     }
 
     // Add authorization header if required
-    if (requireAuth && this.getAccessToken) {
-      try {
-        const token = await this.getAccessToken();
-        if (token) {
-          headers['Authorization'] = `Bearer ${token}`;
-          console.log('🔐 API CLIENT - Added auth header');
-        } else {
-          console.warn('⚠️ API CLIENT - No access token available for authenticated request');
-        }
-      } catch (error) {
-        console.error('❌ API CLIENT - Error getting access token:', error);
-      }
-    }
+    await this.addAuthHeader(requireAuth, headers);
 
     console.log('🌐 API CLIENT - Request headers:', Object.keys(headers));
 
@@ -148,6 +136,22 @@ export class ApiClient {
       }
       
       throw new Error('API request failed: Unknown error', { cause: error });
+    }
+  }
+
+  private async addAuthHeader(requireAuth: boolean, headers: Record<string, string>) {
+    if (requireAuth && this.getAccessToken) {
+      try {
+        const token = await this.getAccessToken();
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+          console.log('🔐 API CLIENT - Added auth header');
+        } else {
+          console.warn('⚠️ API CLIENT - No access token available for authenticated request');
+        }
+      } catch (error) {
+        console.error('❌ API CLIENT - Error getting access token:', error);
+      }
     }
   }
 

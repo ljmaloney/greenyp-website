@@ -1,5 +1,5 @@
 
-import { ProfileData } from '@/types/profile';
+import { ProfileData } from '@/types/producerProfile';
 import { createMockLocationHours } from '@/utils/profileDataConverters';
 
 // Mock profile data based on the providers from CategoryPage

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import type { ProducerProfile } from '@/types/profile';
+import type { ProducerProfile } from '@/types/producerProfile';
 import ProfileHeader from './ProfileHeader';
 import ProfileGallery from './ProfileGallery';
 import ContactInfoCard from './ContactInfoCard';

@@ -8,7 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import LocationMap from '@/components/LocationMap';
 import { useBackNavigation } from '@/hooks/useBackNavigation';
-import type { ProducerProfile } from '@/types/profile';
+import type { ProducerProfile } from '@/types/producerProfile';
 
 interface ProfileHeaderProps {
   profile: ProducerProfile;
