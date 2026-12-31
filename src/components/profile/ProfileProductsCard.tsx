@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Package } from 'lucide-react';
 import { useProducts } from '@/hooks/useProducts';
 import { useSubscriptions } from '@/hooks/useSubscriptions';
-import type { ProducerProfile } from '@/types/profile';
+import type { ProducerProfile } from '@/types/producerProfile';
 
 interface ProfileProductsCardProps {
   profile: ProducerProfile;

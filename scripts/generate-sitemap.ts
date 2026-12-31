@@ -1,5 +1,5 @@
-import { writeFileSync } from "fs";
-import { resolve } from "path";
+import { writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 const BASE_URL = "https://greenyp.com";
 
@@ -15,7 +15,7 @@ async function fetchCategories(): Promise<{ urlLob: string; lineOfBusinessId: st
     const response = await fetch("https://services.greenyp.com/reference/lob");
     if (!response.ok) return [];
     const data = await response.json();
-    const categories = data.response || data;
+    const categories = data && typeof data === "object" && "response" in data ? data.response || data : data;
     if (!Array.isArray(categories)) return [];
     return categories.map((c: { urlLob: string; lineOfBusinessId: string }) => ({
       urlLob: c.urlLob,
@@ -31,7 +31,7 @@ async function fetchClassifiedCategories(): Promise<{ urlName: string }[]> {
     const response = await fetch("https://services.greenyp.com/reference/classified/categories");
     if (!response.ok) return [];
     const data = await response.json();
-    const categories = data.response || data;
+    const categories = data && typeof data === "object" && "response" in data ? data.response || data : data;
     if (!Array.isArray(categories)) return [];
     return categories
       .filter((c: { urlName?: string }) => c.urlName)

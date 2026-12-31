@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useSubscriptions } from '@/hooks/useSubscriptions';
 import { useProfileGalleryImages } from '@/hooks/useProfileGalleryImages';
 import { Images, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import type { ProducerProfile } from '@/types/profile';
+import type { ProducerProfile } from '@/types/producerProfile';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 // Helper function to extract display info from image

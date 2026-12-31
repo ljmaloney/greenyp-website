@@ -2,7 +2,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Clock } from 'lucide-react';
-import type { ProducerProfile } from '@/types/profile';
+import type { ProducerProfile } from '@/types/producerProfile';
 
 interface HoursCardProps {
   profile: ProducerProfile;
@@ -22,7 +22,7 @@ const HoursCard = ({ profile }: HoursCardProps) => {
 
   const getHoursForDay = (day: string) => {
     const hours = profile.locationHours?.find(h => h.dayOfWeek === day);
-    if (!hours || !hours.openTime || !hours.closeTime) {
+    if (!hours?.openTime || !hours.closeTime) {
       return '-';
     }
     return `${hours.openTime} - ${hours.closeTime}`;

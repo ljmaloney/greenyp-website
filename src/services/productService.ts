@@ -1,5 +1,5 @@
 
-import { ProductsResponse, Product } from '@/types/profile';
+import { ProductsResponse, Product } from '@/types/producerProfile';
 import { apiClient } from '@/utils/apiClient';
 
 export interface ProductCreateRequest {

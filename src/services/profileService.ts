@@ -1,5 +1,5 @@
 
-import { ProducerProfileResponse } from '@/types/profile';
+import { ProducerProfileResponse } from '@/types/producerProfile';
 import { getApiUrl } from '@/config/api';
 
 export const fetchProducerProfile = async (producerLocationId: string): Promise<ProducerProfileResponse> => {

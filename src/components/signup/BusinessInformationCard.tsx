@@ -2,15 +2,13 @@
 import React, { useEffect, useRef } from 'react';
 import { Control } from 'react-hook-form';
 import { Input } from "@/components/ui/input";
-import MDEditor from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
+import MarkdownEditor from '@/components/ui/markdown-editor';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCategories } from '@/hooks/useCategories';
 import { useSubscriptions } from '@/hooks/useSubscriptions';
 import { SignUpFormSchema } from '@/utils/signUpValidation';
-import { mdEditorStyles } from "@/services/mdEditorStyles";
 
 interface BusinessInformationCardProps {
   control: Control<SignUpFormSchema>;
@@ -30,7 +28,6 @@ const BusinessInformationCard = ({ control }: BusinessInformationCardProps) => {
 
   return (
     <Card>
-        <style>{mdEditorStyles}</style>
       <CardHeader>
         <CardTitle className="text-xl text-green-800">Business Information</CardTitle>
       </CardHeader>
@@ -172,14 +169,11 @@ const BusinessInformationCard = ({ control }: BusinessInformationCardProps) => {
             <FormItem>
               <FormLabel>Business Description</FormLabel>
               <FormControl>
-                <MDEditor
+                <MarkdownEditor
                   value={field.value}
                   onChange={(val) => field.onChange(val || '')}
-                  data-color-mode="light"
                   height={200}
                   preview="preview"
-                  hideToolbar={false}
-                  visibleDragbar={false}
                 />
               </FormControl>
               <FormMessage />

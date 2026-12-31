@@ -1,8 +1,7 @@
 
 import React from 'react';
 import { Input } from "@/components/ui/input";
-import MDEditor from '@uiw/react-md-editor';
-import '@uiw/react-md-editor/markdown-editor.css';
+import MarkdownEditor from '@/components/ui/markdown-editor';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ServiceFormData } from '@/hooks/useServiceForm';
 
@@ -57,14 +56,11 @@ const ServiceFormFields = ({ formData, onFieldChange, locations }: ServiceFormFi
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Description *
         </label>
-        <MDEditor
+        <MarkdownEditor
           value={formData.description}
           onChange={(val) => onFieldChange('description', val || '')}
-          data-color-mode="light"
           height={200}
           preview="edit"
-          hideToolbar={false}
-          visibleDragbar={false}
         />
       </div>
       <div>
@@ -144,15 +140,11 @@ const ServiceFormFields = ({ formData, onFieldChange, locations }: ServiceFormFi
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Service Terms
         </label>
-        <MDEditor
+        <MarkdownEditor
           value={formData.serviceTerms}
           onChange={(val) => onFieldChange('serviceTerms', val || '')}
-          data-color-mode="light"
-          className="w-full border border-gray-300 rounded-md"
           height={200}
           preview="edit"
-          hideToolbar={false}
-          visibleDragbar={false}
         />
       </div>
     </div>
