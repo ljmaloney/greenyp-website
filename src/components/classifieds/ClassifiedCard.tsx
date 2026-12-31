@@ -8,7 +8,7 @@ import { Classified } from '@/types/classifieds';
 import { Link } from 'react-router-dom';
 import { useAdPackages } from '@/hooks/classifieds/useAdPackages';
 import ContactSellerDialog from './ContactSellerDialog';
-import MDEditor from '@uiw/react-md-editor';
+import MarkdownView from '@/components/ui/markdown-view';
 
 interface ClassifiedCardProps {
   classified: Classified;
@@ -86,12 +86,9 @@ const ClassifiedCard = ({ classified }: ClassifiedCardProps) => {
             </div>
           )}
 
-          <p className="text-gray-700 text-sm line-clamp-3 flex-grow text-left">
-              <MDEditor.Markdown
-                  source={truncateDescription(classified.description)}
-                  style={{ backgroundColor: 'transparent' }}
-              />
-          </p>
+          <div className="text-gray-700 text-sm line-clamp-3 flex-grow text-left">
+              <MarkdownView source={truncateDescription(classified.description)} />
+          </div>
 
           <div className="space-y-2">
             <div className="flex items-center text-sm">

@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { MapPin, Phone, Globe, ChevronDown, ChevronUp, Building2, Store, Package, Wrench, Tag } from 'lucide-react';
 import type { SearchResult } from '../types/search';
 import { RecordType } from '../types/search';
-import MDEditor from '@uiw/react-md-editor';
+import MarkdownView from '@/components/ui/markdown-view';
 import LocationMap from './LocationMap';
 import ContactSellerDialog from '@/components/classifieds/ContactSellerDialog';
 
@@ -222,12 +222,9 @@ const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: Se
 
                                     {displayNarrative && (
                                         <div className="mb-4">
-                                            <p className="text-gray-700 text-sm leading-relaxed">
-                                                <MDEditor.Markdown
-                                                    source={displayNarrative}
-                                                    style={{ backgroundColor: 'transparent' }}
-                                                />
-                                            </p>
+                                            <div className="text-gray-700 text-sm leading-relaxed">
+                                                <MarkdownView source={displayNarrative} />
+                                            </div>
                                             {shouldTruncateNarrative && (
                                                 <Button
                                                     variant="ghost"
@@ -399,12 +396,9 @@ const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: Se
 
                                     {displayNarrative && (
                                         <div className="mb-4">
-                                            <p className="text-gray-700 text-sm leading-relaxed">
-                                                <MDEditor.Markdown
-                                                    source={displayNarrative}
-                                                    style={{ backgroundColor: 'transparent' }}
-                                                />
-                                            </p>
+                                            <div className="text-gray-700 text-sm leading-relaxed">
+                                                <MarkdownView source={displayNarrative} />
+                                            </div>
                                             {shouldTruncateNarrative && (
                                                 <Button
                                                     variant="ghost"
@@ -561,12 +555,9 @@ const SearchResultCard = ({ result, isNarrativeExpanded, onToggleNarrative }: Se
 
                                 {displayNarrative && (
                                     <div className="mb-4">
-                                        <p className="text-gray-700 text-sm leading-relaxed">
-                                            <MDEditor.Markdown
-                                                source={displayNarrative}
-                                                style={{ backgroundColor: 'transparent' }}
-                                            />
-                                        </p>
+                                        <div className="text-gray-700 text-sm leading-relaxed">
+                                            <MarkdownView source={displayNarrative} />
+                                        </div>
                                         {shouldTruncateNarrative && (
                                             <Button
                                                 variant="ghost"
