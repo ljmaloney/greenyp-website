@@ -2,7 +2,7 @@
 import React from 'react';
 import { Control } from 'react-hook-form';
 import { Input } from "@/components/ui/input";
-import MarkdownEditor from '@/components/ui/markdown-editor';
+import MdxMarkdownEditor from '@/components/ui/mdx-markdown-editor';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -132,7 +132,7 @@ export const MessageField = ({ control }: ContactFormFieldsProps) => (
         <FormItem>
         <FormLabel className="text-left block">Message *</FormLabel>
         <FormControl>
-          <MarkdownEditor
+          <MdxMarkdownEditor
             value={field.value}
             onChange={(val) => field.onChange(val || '')}
             height={200}

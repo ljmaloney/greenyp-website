@@ -1,6 +1,6 @@
 
 import React from 'react';
-import MDEditor from '@uiw/react-md-editor';
+import MarkdownView from '@/components/ui/markdown-view';
 
 interface ClassifiedDescriptionProps {
   description: string;
@@ -10,10 +10,7 @@ const ClassifiedDescription = ({ description }: ClassifiedDescriptionProps) => {
   return (
     <div className="mb-8">
       <h3 className="text-xl font-semibold mb-4">Description</h3>
-        <MDEditor.Markdown
-            source={description}
-            style={{ backgroundColor: 'transparent' }}
-        />
+        <MarkdownView source={description} />
     </div>
   );
 };

@@ -1,11 +1,6 @@
 
 import React, { useState } from 'react';
-import MDEditor from '@uiw/react-md-editor';
-import remarkBreaks from "remark-breaks";
-import remarkGfm from "remark-gfm";
-import rehypeSlug from "rehype-slug";
-import rehypeRaw from "rehype-raw";
-import rehypeSanitize from "rehype-sanitize";
+import MarkdownView from '@/components/ui/markdown-view';
 
 interface BusinessDescriptionProps {
   narrative: string;
@@ -25,26 +20,18 @@ const BusinessDescription = ({ narrative, maxLength = 150 }: BusinessDescription
   return (
     <div className="text-gray-600 mt-2" data-color-mode="light">
       {shouldTruncateNarrative && !isNarrativeExpanded ? (
-        <p>
-            <MDEditor.Markdown
-                source={shortNarrative}
-                style={{ backgroundColor: 'transparent' }}
-            />
+        <div>
+            <MarkdownView source={shortNarrative} />
           <button
             onClick={() => setIsNarrativeExpanded(!isNarrativeExpanded)}
             className="text-greenyp-600 hover:text-greenyp-700 text-sm underline"
           >
             more
           </button>
-        </p>
+        </div>
       ) : (
         <>
-          <MDEditor.Markdown 
-            source={narrative}
-            remarkPlugins={[remarkGfm, remarkBreaks]}
-            rehypePlugins={[rehypeSlug, rehypeRaw, rehypeSanitize]}
-            style={{ backgroundColor: 'transparent' }}
-          />
+          <MarkdownView source={narrative} />
           {shouldTruncateNarrative && (
             <button
               onClick={() => setIsNarrativeExpanded(!isNarrativeExpanded)}

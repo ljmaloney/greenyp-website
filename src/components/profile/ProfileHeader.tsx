@@ -1,8 +1,7 @@
 
 import React from 'react';
 import { Building2, ArrowLeft } from 'lucide-react';
-import MDEditor from '@uiw/react-md-editor';
-import remarkBreaks from "remark-breaks";
+import MarkdownView from '@/components/ui/markdown-view';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -71,13 +70,9 @@ const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
                   )}
                 </div>
                 <div>
-                      <p className="text-sm text-gray-600 mb-2 text-left">
-                          <MDEditor.Markdown
-                              source={profile.businessNarrative}
-                              remarkPlugins={[remarkBreaks]}
-                              style={{ backgroundColor: 'transparent' }}
-                          />
-                      </p>
+                      <div className="text-sm text-gray-600 mb-2 text-left">
+                          <MarkdownView source={profile.businessNarrative} />
+                      </div>
                 </div>
               </div>
             </div>
