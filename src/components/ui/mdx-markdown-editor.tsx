@@ -19,14 +19,14 @@ import {
 import '@mdxeditor/editor/style.css';
 import { cn } from '@/lib/utils';
 
-const ALLOWED_URL_PROTOCOLS = ['http:', 'https:', 'mailto:', 'tel:'];
+const ALLOWED_URL_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
 
 /** Only allow absolute http(s)/mailto/tel links - rejects javascript:, data:, etc. */
 export const isSafeUrl = (url: string): boolean => {
-  const trimmed = (url || '').trim();
-  if (!trimmed) return false;
-  try {
-    return ALLOWED_URL_PROTOCOLS.includes(new URL(trimmed).protocol);
+    const trimmed = (url || '').trim();
+    if (!trimmed) return false;
+    try {
+        return ALLOWED_URL_PROTOCOLS.has(new URL(trimmed).protocol);
   } catch {
     return false;
   }

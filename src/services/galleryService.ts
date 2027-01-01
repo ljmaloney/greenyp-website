@@ -1,6 +1,3 @@
-
-import { getApiUrl } from '@/config/api';
-import { APIResponse } from '@/types/responseBody';
 import { apiClient } from '@/utils/apiClient';
 
 export interface GalleryImage {
